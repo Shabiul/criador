@@ -1,0 +1,286 @@
+/*
+ * Source stylesheet. The site loads the compiled file, assets/css/styles.css.
+ * Rebuild it after changing any Tailwind class in the templates, build.js or JS:
+ *   npx @tailwindcss/cli@4 -i assets/css/tailwind.input.css -o assets/css/styles.css --minify
+ * (Content edited in /admin never needs this.)
+ */
+@import "tailwindcss" source(none);
+@source "../../src/**/*.html";
+@source "../../build.js";
+@source "../js/*.js";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ─── Base (from the original globals.css) ───────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+  scroll-padding-top: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The native cursor is hidden only once the custom cursor is running. */
+@media (pointer: fine) {
+  html.has-cursor *, html.has-cursor *::before, html.has-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+body {
+  background: #F2EDE6;
+  color: #2E2A26;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom);
+  overscroll-behavior: none;
+}
+
+a, button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.fixed {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+img { image-rendering: auto; }
+* { -webkit-touch-callout: none; }
+
+.gradient-text {
+  background: linear-gradient(to right, #8B31C7, #C044E0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(242, 237, 230, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(140, 133, 124, 0.2);
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 35s linear infinite; }
+
+/* ─── Scroll reveal (replaces framer-motion whileInView) ─────────────────── */
+/* Elements stay visible without JS; the hidden start state needs html.js.  */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    transform var(--dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    filter var(--dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+}
+html.js [data-reveal="up"]    { transform: translateY(var(--dist, 30px)); }
+html.js [data-reveal="left"]  { transform: translateX(calc(var(--dist, 40px) * -1)); }
+html.js [data-reveal="right"] { transform: translateX(var(--dist, 40px)); }
+html.js [data-reveal="blur-up"]    { transform: translateY(24px); filter: blur(6px); }
+html.js [data-reveal="blur-right"] { transform: translateX(60px); filter: blur(12px); }
+html.js [data-reveal="scale"] { transform: scale(0.95); }
+html.js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+
+/* Portfolio colour accent line grows in once its card is visible */
+.accent-line { transform: scaleX(0); transform-origin: center; transition: transform 0.8s ease var(--accent-delay, 0.3s); }
+.is-visible .accent-line, html:not(.js) .accent-line { transform: scaleX(1); }
+
+/* Process timeline connector */
+.timeline-line { transform: scaleX(0); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+.is-visible .timeline-line, html:not(.js) .timeline-line { transform: scaleX(1); }
+
+/* ─── Text reveal (per-character spring) ─────────────────────────────────── */
+
+.tr-word { display: inline-block; margin-right: 0.28em; vertical-align: bottom; }
+.tr-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.tr-char {
+  display: inline-block;
+  transform: translateY(100%) rotate(8deg);
+  opacity: 0;
+  animation: char-in 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+}
+@keyframes char-in {
+  to { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+/* Shimmer sweep across the hero headline after the text lands */
+.hero-shimmer {
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 200% 100%;
+  mix-blend-mode: overlay;
+  opacity: 0; /* only visible while sweeping, so it never sits beside the headline */
+  animation: shimmer 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.45s;
+}
+@keyframes shimmer {
+  from { transform: translateX(-100%); opacity: 1; }
+  to   { transform: translateX(200%); opacity: 1; }
+}
+
+/* ─── Looping decorative animations ──────────────────────────────────────── */
+
+@keyframes orb-a { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes orb-b { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.1); opacity: 0.7; } }
+.orb-a { animation: orb-a 7s ease-in-out infinite; }
+.orb-b { animation: orb-b 9s ease-in-out 2s infinite; }
+
+@keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.4; } }
+@keyframes pulse-dot-sm { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+.pulse-dot-sm { animation: pulse-dot-sm 1.6s ease-in-out infinite; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.bob { animation: bob 4s ease-in-out infinite; animation-delay: var(--bob-delay, 0s); }
+
+@keyframes nav-in { from { transform: translateY(-80px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.nav-enter { animation: nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ─── Preloader ──────────────────────────────────────────────────────────── */
+
+#preloader { display: none; }
+html.js #preloader { display: flex; transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+html.js #preloader.is-done { transform: translateY(-100%); }
+
+@keyframes word-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.preloader-word { animation: word-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+.preloader-count { animation: blink 1.5s ease-in-out infinite; }
+
+/* ─── Custom cursor ──────────────────────────────────────────────────────── */
+
+.cursor-ring, .cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 2px solid #8B31C7;
+  opacity: 0.4;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.25s ease;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #8B31C7;
+}
+.cursor-dot-inner { width: 100%; height: 100%; border-radius: inherit; background: inherit; transition: transform 0.2s ease; }
+html.cursor-hover .cursor-ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; opacity: 0.6; }
+html.cursor-hover .cursor-dot-inner { transform: scale(0); }
+html.cursor-down .cursor-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+html.cursor-down.cursor-hover .cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+html.cursor-down .cursor-dot-inner { transform: scale(1.5); }
+
+/* ─── Springy transforms set from JS (tilt, magnetic) ────────────────────── */
+
+[data-tilt-target], [data-magnetic] {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ─── Floating buttons: label slides open ────────────────────────────────── */
+
+.fab-label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+.fab { padding: 14px; transition: padding 0.25s ease, background-color 0.2s, opacity 0.35s, transform 0.4s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.fab:hover, .fab.fab-open { padding-right: 20px; }
+.fab:hover .fab-label, .fab.fab-open .fab-label { max-width: 12rem; opacity: 1; }
+
+#floating-cta { opacity: 0; transform: scale(0) translateY(20px); pointer-events: none; }
+#floating-cta.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+
+@keyframes pop-in { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+#whatsapp-btn { animation: pop-in 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 2s both; }
+
+/* ─── Mobile menu ────────────────────────────────────────────────────────── */
+
+#mobile-menu { opacity: 0; transform: translateY(-12px); visibility: hidden; transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s; }
+#mobile-menu.is-open { opacity: 1; transform: none; visibility: visible; }
+#mobile-menu .menu-link { opacity: 0; transform: translateX(-12px); transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s; transition-delay: var(--delay, 0s); }
+#mobile-menu.is-open .menu-link { opacity: 1; transform: none; }
+
+/* ─── Swapping content (carousels, filter, testimonials) ─────────────────── */
+
+.slide-img { opacity: 0; transform: scale(1.08); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide-img.is-active { opacity: 1; transform: scale(1); }
+
+.swap { transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.swap.is-out { opacity: 0; transform: translateY(-12px); }
+.swap.is-in-start { opacity: 0; transform: translateY(16px); transition: none; }
+
+/* Testimonial progress bar */
+@keyframes progress-fill { from { width: 0; } to { width: 100%; } }
+.progress-fill { animation: progress-fill var(--interval, 5.5s) linear forwards; }
+
+/* ─── FAQ accordion ──────────────────────────────────────────────────────── */
+
+.faq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s ease-in-out, opacity 0.3s ease-in-out; }
+.faq-panel > div { overflow: hidden; }
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; opacity: 1; }
+.faq-item.is-open .faq-num { color: #8B31C7; }
+.faq-item.is-open .faq-icon { background: #8B31C7; border-color: #8B31C7; color: #fff; transform: rotate(45deg); }
+
+/* ─── Blog article body (WordPress HTML) ─────────────────────────────────── */
+
+.article-body { font-size: 1.125rem; color: #3D3730; line-height: 1.85; }
+.article-body > * + * { margin-top: 1.25em; }
+.article-body h1, .article-body h2, .article-body h3, .article-body h4 { font-weight: 900; color: #2E2A26; letter-spacing: -0.02em; line-height: 1.2; margin-top: 1.8em; }
+.article-body h2 { font-size: 1.75rem; }
+.article-body h3 { font-size: 1.375rem; }
+.article-body a { color: #8B31C7; text-decoration: none; }
+.article-body a:hover { text-decoration: underline; }
+.article-body strong { color: #2E2A26; font-weight: 900; }
+.article-body ul { list-style: disc; padding-left: 1.5em; }
+.article-body ol { list-style: decimal; padding-left: 1.5em; }
+.article-body li + li { margin-top: 0.4em; }
+.article-body blockquote { border-left: 4px solid #8B31C7; background: rgba(139, 49, 199, 0.05); border-radius: 0 1rem 1rem 0; padding: 1rem 1.5rem; }
+.article-body img { border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15); max-width: 100%; height: auto; }
+.article-body hr { border-color: rgba(46, 42, 38, 0.1); }
+.article-body figure figcaption { font-size: 0.875rem; color: #8C857C; margin-top: 0.5em; }
+
+/* ─── Legal pages (Markdown from the admin) ──────────────────────────────── */
+
+.legal-body > * + * { margin-top: 0.75rem; }
+.legal-body h1 { font-size: 2.25rem; line-height: 1.2; font-weight: 700; color: #2E2A26; margin-top: 2rem; }
+.legal-body h2 { font-size: 1.25rem; font-weight: 600; color: #2E2A26; margin-top: 2rem; }
+.legal-body h3 { font-weight: 500; color: #2E2A26; margin-top: 1rem; }
+.legal-body ul { list-style: disc; padding-left: 1.25rem; }
+.legal-body li + li { margin-top: 0.25rem; }
+.legal-body a { color: #8B31C7; }
+.legal-body a:hover { text-decoration: underline; }
+.legal-body strong { font-weight: 600; color: #2E2A26; }
+.legal-body hr { margin: 5rem 0; border-color: rgba(46, 42, 38, 0.1); }
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html.js [data-reveal] { opacity: 1; transform: none; filter: none; }
+  .marquee { animation: none; }
+}

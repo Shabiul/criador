@@ -1,0 +1,36 @@
+{
+  "eyebrow": "Social Proof",
+  "title": "Don't Take *Our Word* For It",
+  "items": [
+    {
+      "quote": "Before Criador, we were invisible. Six months later, clients recognize us everywhere. That's not design - that's witchcraft.",
+      "name": "Arjun Mehta",
+      "role": "Founder, Zinox Kitchen"
+    },
+    {
+      "quote": "We went from 'just another startup' to a brand people actually remember. Our Instagram DMs tripled in the first month.",
+      "name": "Priya Sharma",
+      "role": "CEO, Learnford Academy"
+    },
+    {
+      "quote": "I showed our new branding to an investor. He said - 'This looks like a million-dollar company.' We hadn't even launched yet.",
+      "name": "Rahul Verma",
+      "role": "Co-Founder, Verifyer"
+    },
+    {
+      "quote": "The label designs they created for us outsell competitors 3:1 on shelves. People pick up our product first. Every. Single. Time.",
+      "name": "Nisha Kapoor",
+      "role": "Director, Nutri Grace"
+    },
+    {
+      "quote": "Our social media went from 200 to 12,000 followers in 90 days. The content Criador built for us is genuinely addictive.",
+      "name": "Sameer Ali",
+      "role": "Founder, HyperBesto"
+    },
+    {
+      "quote": "I've worked with five agencies before. Criador is the only one that treated my brand like it was their own.",
+      "name": "Divya Nair",
+      "role": "Owner, Decorous Events"
+    }
+  ]
+}

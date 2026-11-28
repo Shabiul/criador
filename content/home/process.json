@@ -1,0 +1,39 @@
+{
+  "eyebrow": "How We Work",
+  "title": "Our Creative *Process*",
+  "intro": "A proven 5-step system that turns ideas into brands people remember.",
+  "steps": [
+    {
+      "title": "Discovery",
+      "description": "Deep dive into your brand, goals, and target audience to understand what makes you different.",
+      "color": "#8B31C7",
+      "icon": "search"
+    },
+    {
+      "title": "Research",
+      "description": "Competitive analysis and market positioning to find your unique space in the market.",
+      "color": "#1D3461",
+      "icon": "chart"
+    },
+    {
+      "title": "Strategy",
+      "description": "Creative direction, messaging framework, and a design blueprint tailored to your audience.",
+      "color": "#1A4731",
+      "icon": "strategy"
+    },
+    {
+      "title": "Design",
+      "description": "Crafting every visual asset with precision - from logos to full digital systems.",
+      "color": "#7B4F12",
+      "icon": "design"
+    },
+    {
+      "title": "Launch",
+      "description": "Delivery, implementation, and ongoing brand support so you hit the ground running.",
+      "color": "#3D2B1F",
+      "icon": "launch"
+    }
+  ],
+  "turnaround_text": "Average turnaround: *4-14 days* from brief to delivery",
+  "cta_button": "Start Your Project →"
+}

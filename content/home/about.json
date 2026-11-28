@@ -1,0 +1,47 @@
+{
+  "eyebrow": "About Criador",
+  "title": "We Create Brands\nThat People *Remember.*",
+  "intro": "A business consulting firm combining execution, strategy, design, and execution for modern brands.",
+  "description": "Criador is a Business consulting firm based in U.K. focused on modern branding, UI/UX design, marketing visuals, and digital experiences that drive real results for forward-thinking brands.",
+  "values": [
+    {
+      "title": "Strategy First",
+      "description": "Every design decision is backed by brand strategy.",
+      "icon": "target"
+    },
+    {
+      "title": "Bold Execution",
+      "description": "We craft with precision, detail, and intention.",
+      "icon": "pen"
+    },
+    {
+      "title": "Real Results",
+      "description": "Our work drives growth, not just impressions.",
+      "icon": "chart"
+    }
+  ],
+  "stats": [
+    {
+      "number": "60",
+      "suffix": "+",
+      "label": "Projects Completed"
+    },
+    {
+      "number": "30",
+      "suffix": "+",
+      "label": "Happy Clients"
+    },
+    {
+      "number": "4",
+      "suffix": "+",
+      "label": "Years Experience"
+    },
+    {
+      "number": "4.9",
+      "suffix": "★",
+      "label": "Client Rating"
+    }
+  ],
+  "availability_label": "Available for Projects",
+  "card_text": "We combine strategic thinking with bold design - from the first logo sketch to a fully deployed digital experience. Every project built with intention and craft."
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+  <title>{{legal.privacy.seo_title}}</title>
+  <meta name="description" content="{{legal.privacy.seo_description}}">
+  <link rel="canonical" href="{{site.url}}/privacy-policy">
+</head>
+<body class="font-sans">
+<main class="min-h-screen bg-[#F2EDE6]">
+  <div class="max-w-3xl mx-auto px-6 py-24">
+    <a href="index.html" class="text-sm text-[#8C857C] hover:text-[#2E2A26] transition-colors mb-10 inline-block">← Back to Home</a>
+
+    <h1 class="text-4xl font-bold text-[#2E2A26] mb-2">{{legal.privacy.title}}</h1>
+    <p class="text-sm text-[#8C857C] mb-6">{{legal.privacy.effective_date}}</p>
+    <p class="text-[#4A4540] mb-10 leading-relaxed">{{legal.privacy.intro}}</p>
+
+    <div class="legal-body text-[#4A4540]">
+{{{legal.privacy.body_html}}}
+    </div>
+  </div>
+</main>
+</body>
+</html>

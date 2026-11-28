@@ -1,0 +1,400 @@
+# Decap CMS configuration: what the client can edit at /admin.
+# Docs: https://decapcms.org/docs/configuration-options/
+#
+# Every "Publish" commits the change to GitHub; Vercel then rebuilds the site (about a minute).
+
+backend:
+  name: github
+  repo: Shabiul/criador          # GitHub "owner/repository"
+  branch: main
+  base_url: https://criador-studio.vercel.app   # the live site; serves the /api/auth login helper
+  auth_endpoint: api/auth
+  commit_messages:
+    update: "Content: update {{slug}}"
+    uploadMedia: "Content: upload {{path}}"
+    deleteMedia: "Content: delete {{path}}"
+
+# Lets a developer edit the local files: run `npx decap-server` and open /admin on localhost
+local_backend: true
+
+site_url: https://criador-studio.vercel.app
+display_url: https://criador-studio.vercel.app
+logo_url: /assets/img/criador_logo.png
+locale: en
+
+# Uploaded images are stored in the repository here
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+# The live site is the preview, so the side-by-side preview pane is turned off
+editor:
+  preview: false
+
+collections:
+  # ───────────────────────────────────────────────────────────────────────────
+  - name: posts
+    label: "Blog posts"
+    label_singular: "Blog post"
+    description: "Write, edit and delete blog posts. The newest three also appear on the home page."
+    folder: content/posts
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{date | date('DD MMM YYYY')}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: "Drafts", field: draft, pattern: true }
+    fields:
+      - { label: "Title", name: title, widget: string, hint: "The web address is made from the title when the post is first published." }
+      - { label: "Publish date", name: date, widget: datetime, default: "{{now}}", date_format: "DD MMM YYYY", time_format: "HH:mm", format: "YYYY-MM-DDTHH:mm:ss" }
+      - { label: "Category", name: category, widget: string, required: false, hint: "e.g. Branding, SEO & AIEO, Social Media" }
+      - { label: "Cover image", name: cover_image, widget: image, required: false, hint: "Wide images (16:9) look best." }
+      - { label: "Short summary", name: excerpt, widget: text, hint: "Shown on the blog cards, under the title, and in Google and social shares." }
+      - { label: "Hide this post (draft)", name: draft, widget: boolean, default: false, required: false, hint: "Drafts are saved but not shown on the website." }
+      - { label: "Article", name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+
+  # ───────────────────────────────────────────────────────────────────────────
+  - name: home
+    label: "Home page"
+    description: "Each section of the home page, from top to bottom. Email, phone and social links are in Site settings."
+    files:
+      - name: hero
+        label: "1. Hero (top of the page)"
+        file: content/home/hero.json
+        fields:
+          - { label: "Badge", name: badge, widget: string }
+          - { label: "Small first line of the headline", name: intro_line, widget: string }
+          - label: "Headline lines"
+            name: headline
+            widget: list
+            field: { label: "Line", name: line, widget: string }
+            hint: "One item per line. Put `*stars*` around words to show them in purple."
+          - { label: "Text under the headline", name: subtitle, widget: text }
+          - { label: "Purple button (goes to Portfolio)", name: primary_button, widget: string }
+          - { label: "Outline button (goes to Contact)", name: secondary_button, widget: string }
+          - &stats
+            label: "Numbers"
+            name: stats
+            widget: list
+            summary: "{{fields.number}}{{fields.suffix}} {{fields.label}}"
+            hint: "Numbers count up when they scroll into view."
+            fields:
+              - { label: "Number", name: number, widget: string, hint: "Digits only, e.g. 60 or 4.9" }
+              - { label: "After the number", name: suffix, widget: string, required: false, hint: "e.g. + or ★" }
+              - { label: "Label", name: label, widget: string }
+          - label: "Image slideshow"
+            name: slides
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Image", name: image, widget: image }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Category", name: category, widget: string }
+          - { label: "Floating card: small text", name: trusted_label, widget: string }
+          - { label: "Floating card: big text", name: trusted_value, widget: string }
+          - { label: "Availability badge", name: availability_label, widget: string }
+
+      - name: clients
+        label: "2. Client logos"
+        file: content/home/clients.json
+        fields:
+          - &eyebrow { label: "Small heading above the title", name: eyebrow, widget: string }
+          - &title { label: "Title", name: title, widget: string, hint: "Put `*stars*` around words to show them in purple." }
+          - label: "Logos"
+            name: logos
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Logos on a white or transparent background look best."
+            fields:
+              - { label: "Client name", name: name, widget: string }
+              - { label: "Logo", name: image, widget: image }
+
+      - name: services
+        label: "3. Services"
+        file: content/home/services.json
+        fields:
+          - *eyebrow
+          - *title
+          - { label: "Text beside the title", name: intro, widget: text }
+          - { label: "Link text on each card", name: link_label, widget: string }
+          - label: "Services"
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Name", name: title, widget: string }
+              - { label: "Description", name: description, widget: text }
+              - { label: "Image", name: image, widget: image }
+              - { label: "Badge (optional)", name: badge, widget: string, required: false, hint: "e.g. ★ Most Popular. Leave empty for no badge." }
+
+      - name: portfolio
+        label: "4. Portfolio"
+        file: content/home/portfolio.json
+        fields:
+          - *eyebrow
+          - *title
+          - { label: "\"All\" filter button", name: all_filter_label, widget: string }
+          - { label: "Link text on each project", name: case_study_label, widget: string }
+          - label: "Projects"
+            name: items
+            widget: list
+            summary: "{{fields.title}} ({{fields.category}})"
+            hint: "Filter buttons are created automatically from the categories."
+            fields:
+              - { label: "Project name", name: title, widget: string }
+              - { label: "Category", name: category, widget: string, hint: "Use the same spelling for projects in the same category." }
+              - { label: "Year", name: year, widget: string, required: false }
+              - { label: "Image", name: image, widget: image }
+              - { label: "Tag (optional)", name: tag, widget: string, required: false, hint: "Small label on the image, e.g. 🏆 Best of 2026" }
+              - { label: "Accent colour", name: color, widget: color, default: "#8B31C7" }
+          - { label: "Box under the projects: title", name: cta_title, widget: string }
+          - { label: "Box under the projects: text", name: cta_text, widget: string }
+          - { label: "Box under the projects: button", name: cta_button, widget: string }
+
+      - name: about
+        label: "5. About"
+        file: content/home/about.json
+        fields:
+          - *eyebrow
+          - &title_multiline { label: "Title", name: title, widget: text, hint: "Put `*stars*` around words to show them in purple. Press Enter for a new line." }
+          - { label: "Text beside the title", name: intro, widget: text }
+          - { label: "Main paragraph", name: description, widget: text }
+          - label: "Values"
+            name: values
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: description, widget: string }
+              - { label: "Icon", name: icon, widget: select, options: [target, pen, chart, search, strategy, design, launch, star, heart, bolt] }
+          - *stats
+          - { label: "Availability badge", name: availability_label, widget: string }
+          - { label: "Card text", name: card_text, widget: text }
+
+      - name: process
+        label: "6. Process"
+        file: content/home/process.json
+        fields:
+          - *eyebrow
+          - *title
+          - { label: "Text beside the title", name: intro, widget: text }
+          - label: "Steps"
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Steps are numbered automatically (01, 02 …)."
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: description, widget: text }
+              - { label: "Icon", name: icon, widget: select, options: [search, chart, strategy, design, launch, target, pen, star, heart, bolt] }
+              - { label: "Icon background colour", name: color, widget: color, default: "#8B31C7" }
+          - { label: "Turnaround text", name: turnaround_text, widget: string, hint: "Put `*stars*` around words to show them in purple." }
+          - { label: "Button", name: cta_button, widget: string }
+
+      - name: testimonials
+        label: "7. Testimonials"
+        file: content/home/testimonials.json
+        fields:
+          - *eyebrow
+          - *title
+          - label: "Reviews"
+            name: items
+            widget: list
+            summary: "{{fields.name}} — {{fields.role}}"
+            hint: "Initials and avatar colours are added automatically."
+            fields:
+              - { label: "Quote", name: quote, widget: text, hint: "Without quotation marks; they are added automatically." }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Role and company", name: role, widget: string }
+
+      - name: blog
+        label: "8. Blog section"
+        file: content/home/blog.json
+        fields:
+          - *eyebrow
+          - *title
+          - { label: "\"View all\" link", name: view_all_label, widget: string }
+
+      - name: faq
+        label: "9. FAQ"
+        file: content/home/faq.json
+        fields:
+          - *eyebrow
+          - *title
+          - { label: "Text under the title", name: subtitle, widget: string }
+          - { label: "Link after that text", name: subtitle_link, widget: string }
+          - label: "Questions"
+            name: items
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { label: "Question", name: question, widget: string }
+              - { label: "Answer", name: answer, widget: text }
+
+      - name: contact
+        label: "10. Contact section"
+        file: content/home/contact.json
+        fields:
+          - *eyebrow
+          - *title_multiline
+          - { label: "Text under the title", name: intro, widget: text, hint: "Put `*stars*` around words to make them bold." }
+          - { label: "Email label", name: email_label, widget: string }
+          - { label: "Response time label", name: response_label, widget: string }
+          - { label: "Response time", name: response_value, widget: string }
+          - { label: "LinkedIn label", name: linkedin_label, widget: string }
+          - { label: "LinkedIn text shown", name: linkedin_text, widget: string }
+          - { label: "Form button", name: form_button, widget: string }
+          - { label: "Note under the form", name: form_note, widget: string }
+          - { label: "Thank-you title", name: success_title, widget: string }
+          - { label: "Thank-you message", name: success_text, widget: text }
+          - { label: "Thank-you button", name: success_button, widget: string }
+
+      - name: cta
+        label: "11. Call-to-action banner"
+        file: content/home/cta.json
+        fields:
+          - *eyebrow
+          - *title_multiline
+          - { label: "Text", name: text, widget: text }
+          - *stats
+          - { label: "Purple button (calls the phone number)", name: primary_button, widget: string }
+          - { label: "Outline button (goes to Portfolio)", name: secondary_button, widget: string }
+
+  # ───────────────────────────────────────────────────────────────────────────
+  - name: pages
+    label: "Other pages"
+    files:
+      - name: blog_page
+        label: "Blog pages"
+        file: content/blog.json
+        fields:
+          - { label: "Browser tab title", name: seo_title, widget: string }
+          - { label: "Search engine description", name: seo_description, widget: text }
+          - *eyebrow
+          - *title_multiline
+          - { label: "Text beside the title", name: intro, widget: text }
+          - { label: "Message when there are no posts", name: empty_message, widget: string }
+          - { label: "Author name on posts", name: post_author, widget: string }
+          - { label: "Share heading", name: share_heading, widget: string }
+          - { label: "Banner: small heading", name: cta_eyebrow, widget: string }
+          - { label: "Banner: title", name: cta_title, widget: text, hint: "Press Enter for a new line." }
+          - { label: "Banner: text", name: cta_text, widget: text }
+          - { label: "Banner: purple button", name: cta_primary_button, widget: string }
+          - { label: "Banner: outline button", name: cta_secondary_button, widget: string }
+
+      - name: privacy
+        label: "Privacy Policy"
+        file: content/legal/privacy-policy.json
+        fields: &legal_fields
+          - { label: "Browser tab title", name: seo_title, widget: string }
+          - { label: "Search engine description", name: seo_description, widget: text }
+          - { label: "Page title", name: title, widget: string }
+          - { label: "Effective date line", name: effective_date, widget: string }
+          - { label: "Introduction", name: intro, widget: text }
+          - { label: "Content", name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list], editor_components: [] }
+
+      - name: terms
+        label: "Terms of Service"
+        file: content/legal/terms-of-service.json
+        fields: *legal_fields
+
+  # ───────────────────────────────────────────────────────────────────────────
+  - name: settings
+    label: "Site settings"
+    files:
+      - name: settings
+        label: "Contact details, menu, footer & SEO"
+        file: content/settings.json
+        fields:
+          - { label: "Business name", name: site_name, widget: string }
+          - { label: "Website address", name: site_url, widget: string, hint: "Full address, e.g. https://criador.co.uk" }
+          - { label: "Logo", name: logo, widget: image }
+          - label: "Contact details"
+            name: contact
+            widget: object
+            fields:
+              - { label: "Phone number for calls", name: phone, widget: string, hint: "International format without spaces, e.g. +919632498185" }
+              - { label: "Phone number as shown", name: phone_display, widget: string }
+              - { label: "WhatsApp number", name: whatsapp_number, widget: string, hint: "Country code and number, digits only, e.g. 919632498185" }
+              - { label: "WhatsApp first message", name: whatsapp_message, widget: string }
+              - { label: "Email", name: email, widget: string }
+              - { label: "Location", name: location, widget: string }
+              - { label: "Location map link", name: map_link, widget: string }
+              - { label: "Contact form emails go to", name: form_recipient, widget: string }
+          - label: "Social media"
+            name: social
+            widget: object
+            fields:
+              - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+          - label: "Menu & buttons"
+            name: navigation
+            widget: object
+            collapsed: true
+            fields:
+              - label: "Menu links"
+                name: links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Text", name: label, widget: string }
+                  - { label: "Goes to section", name: section, widget: select, options: [about, services, process, portfolio, testimonials, blogs, faq, contact] }
+              - { label: "Menu button", name: button_label, widget: string }
+              - { label: "Left side text", name: side_left_label, widget: string }
+              - { label: "Right side text", name: side_right_label, widget: string }
+              - { label: "Floating call button", name: floating_button_label, widget: string }
+              - { label: "WhatsApp button", name: whatsapp_button_label, widget: string }
+          - label: "Loading screen words"
+            name: preloader_words
+            widget: list
+            field: { label: "Word", name: word, widget: string }
+          - label: "Footer"
+            name: footer
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Small heading", name: eyebrow, widget: string }
+              - { label: "Title", name: title, widget: text, hint: "Put `*stars*` around words to show them in purple. Press Enter for a new line." }
+              - { label: "WhatsApp button", name: button_label, widget: string }
+              - { label: "Text under the logo", name: tagline, widget: text }
+              - { label: "Services heading", name: services_heading, widget: string }
+              - label: "Services list"
+                name: service_links
+                widget: list
+                field: { label: "Service", name: service, widget: string }
+              - { label: "Company heading", name: company_heading, widget: string }
+              - { label: "Copyright", name: copyright, widget: string }
+              - { label: "Credit text", name: credit_text, widget: string }
+              - { label: "Credit link text", name: credit_link_text, widget: string }
+              - { label: "Credit link", name: credit_link_url, widget: string }
+          - label: "Search engines & sharing"
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Browser tab title", name: title, widget: string }
+              - { label: "Description", name: description, widget: text }
+              - { label: "Keywords", name: keywords, widget: text }
+              - { label: "Title when shared", name: share_title, widget: string }
+              - { label: "Description when shared", name: share_description, widget: text }
+              - { label: "Image when shared", name: share_image, widget: image }
+          - label: "Business details (for Google)"
+            name: business
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Founding year", name: founding_year, widget: string }
+              - { label: "Country code", name: country_code, widget: string }
+              - { label: "Price range", name: price_range, widget: string }
+              - { label: "Currency", name: currency, widget: string }
+              - { label: "Payment accepted", name: payment_accepted, widget: string }
+              - { label: "Areas served", name: areas_served, widget: list, field: { label: "Area", name: area, widget: string } }
+              - { label: "Opening days", name: opening_days, widget: select, multiple: true, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+              - { label: "Opens", name: opens, widget: string, hint: "24-hour time, e.g. 09:00" }
+              - { label: "Closes", name: closes, widget: string, hint: "24-hour time, e.g. 18:00" }
+              - { label: "Rating", name: rating_value, widget: string }
+              - { label: "Number of reviews", name: review_count, widget: string }

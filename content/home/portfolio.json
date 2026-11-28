@@ -1,0 +1,51 @@
+{
+  "eyebrow": "Selected Work",
+  "title": "Work That *Speaks*",
+  "all_filter_label": "All",
+  "case_study_label": "View Case Study",
+  "items": [
+    {
+      "title": "Luxe Studio",
+      "category": "Branding",
+      "year": "2026",
+      "image": "https://images.pexels.com/photos/6444/pencil-typography-black-design.jpg?w=800&h=600&fit=crop",
+      "tag": "🏆 Best of 2026",
+      "color": "#8B31C7"
+    },
+    {
+      "title": "Fintech App",
+      "category": "UI/UX Design",
+      "year": "2025",
+      "image": "/assets/img/portfolio/fintech.jpg",
+      "tag": "📱 App Design",
+      "color": "#2952A3"
+    },
+    {
+      "title": "Skincare Line",
+      "category": "Packaging",
+      "year": "2025",
+      "image": "/assets/img/portfolio/skincare.jpg",
+      "tag": "✨ Packaging",
+      "color": "#256B47"
+    },
+    {
+      "title": "Fashion Brand",
+      "category": "Social Media",
+      "year": "2025",
+      "image": "/assets/img/portfolio/fashion.jpg",
+      "tag": "🔥 Viral Content",
+      "color": "#7B2D73"
+    },
+    {
+      "title": "Gala Night",
+      "category": "Event Branding",
+      "year": "2024",
+      "image": "/assets/img/portfolio/Gala.jpg",
+      "tag": "🎯 Event Brand",
+      "color": "#A0671A"
+    }
+  ],
+  "cta_title": "Want results like these?",
+  "cta_text": "Your brand deserves to be unforgettable. Let's make it happen.",
+  "cta_button": "Start Your Project →"
+}

@@ -1,0 +1,70 @@
+{
+  "site_name": "Criador Creative Studio",
+  "site_url": "https://criador-studio.vercel.app",
+  "logo": "/assets/img/criador_logo.png",
+  "seo": {
+    "title": "Criador Creative Studio | Branding, Social Media & Web Design Agency",
+    "description": "Criador is a premium creative agency offering branding, logo design, social media marketing, SEO, packaging, web hosting, and e-commerce solutions for modern businesses.",
+    "keywords": "branding agency, logo design, social media marketing, SEO agency, web design, packaging design, creative studio, digital marketing, e-commerce, label design",
+    "share_title": "Criador Creative Studio | Branding, Social Media & Web Design Agency",
+    "share_description": "Premium creative agency for branding, social media, SEO, packaging, and web design. 60+ projects. 30+ happy clients.",
+    "share_image": "/assets/img/criador_logo.png"
+  },
+  "contact": {
+    "phone": "+919632498185",
+    "phone_display": "+91 96324 98185",
+    "whatsapp_number": "919632498185",
+    "whatsapp_message": "Hi Criador! I'd like to discuss a project.",
+    "email": "hello@criador.co.uk",
+    "location": "United Kingdom",
+    "map_link": "https://maps.google.com/?q=United+Kingdom",
+    "form_recipient": "info@malgudiarts.com"
+  },
+  "social": {
+    "linkedin": "https://linkedin.com/criador",
+    "instagram": "https://www.instagram.com/criador.studio",
+    "facebook": "https://www.facebook.com/criador.studio"
+  },
+  "business": {
+    "founding_year": "2022",
+    "country_code": "GB",
+    "price_range": "££",
+    "currency": "GBP",
+    "payment_accepted": "Credit Card, Bank Transfer",
+    "areas_served": ["United Kingdom", "Worldwide"],
+    "opening_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "18:00",
+    "rating_value": "4.9",
+    "review_count": "50"
+  },
+  "navigation": {
+    "links": [
+      { "label": "About Us", "section": "about" },
+      { "label": "Services", "section": "services" },
+      { "label": "Process", "section": "process" },
+      { "label": "Portfolio", "section": "portfolio" },
+      { "label": "Blogs", "section": "blogs" },
+      { "label": "Contact Us", "section": "contact" }
+    ],
+    "button_label": "Book Consultation",
+    "side_left_label": "Our Work",
+    "side_right_label": "Get In Touch",
+    "floating_button_label": "Book a Free Call",
+    "whatsapp_button_label": "Chat on WhatsApp"
+  },
+  "preloader_words": ["Branding.", "Identity.", "Strategy.", "Design."],
+  "footer": {
+    "eyebrow": "Let's Connect",
+    "title": "Have a project\n*in mind?*",
+    "button_label": "Start a Conversation",
+    "tagline": "Premium creative studio building bold identities, unforgettable visuals, and digital experiences that convert.",
+    "services_heading": "Services",
+    "service_links": ["Branding", "Catalog Designs", "Visiting Cards", "Label Designing", "Social Media Marketing", "SEO", "Web Hosting", "E-Commerce"],
+    "company_heading": "Company",
+    "copyright": "© 2026 Criador. All Rights Reserved.",
+    "credit_text": "Designed & developed by",
+    "credit_link_text": "naazailabs.com",
+    "credit_link_url": "https://naazailabs.com"
+  }
+}

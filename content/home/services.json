@@ -1,0 +1,62 @@
+{
+  "eyebrow": "What We Do",
+  "title": "Our *Services*",
+  "intro": "End to end business consulting and technical implementation for better business outcome.",
+  "link_label": "Learn more",
+  "items": [
+    {
+      "title": "Business Consulting",
+      "description": "We analyse your business, identify growth gaps, and build a clear roadmap - from positioning and pricing strategy to operational efficiency and revenue scaling.",
+      "image": "/assets/img/services/business-consultancy.jpeg",
+      "badge": "★ Most Popular"
+    },
+    {
+      "title": "Branding",
+      "description": "Logos, visual identities, brand positioning and complete brand kits to make your business unforgettable across every touchpoint.",
+      "image": "/assets/img/services/Branding.jpeg",
+      "badge": ""
+    },
+    {
+      "title": "Catalog Designs",
+      "description": "Professionally designed product and service catalogs that showcase your offerings for better customer influence.",
+      "image": "/assets/img/services/Catalog.jpg.png",
+      "badge": ""
+    },
+    {
+      "title": "Visiting Cards",
+      "description": "Premium business card designs - front & back - that leave a lasting impression at every handshake in networking event.",
+      "image": "/assets/img/visiting-card.jpeg",
+      "badge": ""
+    },
+    {
+      "title": "Label Designing",
+      "description": "Premium label designs crafted to elevate your product, strengthen your brand, and leave a lasting impression.",
+      "image": "/assets/img/services/Criador-preium-label.jpg",
+      "badge": ""
+    },
+    {
+      "title": "Social Media Marketing",
+      "description": "High-converting creatives, content strategies, and ad campaigns for every platform.",
+      "image": "/assets/img/services/social.jpg",
+      "badge": ""
+    },
+    {
+      "title": "Search Engine Optimization",
+      "description": "SEO, AIEO & GEO optimised strategies that improve your rankings and drive organic traffic.",
+      "image": "/assets/img/services/seo.jpg",
+      "badge": ""
+    },
+    {
+      "title": "Web Hosting",
+      "description": "Fast, secure, and reliable hosting with uptime guarantee - corporate, real estate, resort, and e-commerce sites.",
+      "image": "/assets/img/web-hosting.jpeg",
+      "badge": ""
+    },
+    {
+      "title": "E-Commerce",
+      "description": "End-to-end online store design and development built to convert visitors into customers with an end to end shopping experience.",
+      "image": "/assets/img/services/ecom.jpg",
+      "badge": ""
+    }
+  ]
+}

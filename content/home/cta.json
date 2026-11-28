@@ -1,0 +1,24 @@
+{
+  "eyebrow": "Let's Work Together",
+  "title": "Your Next Brand Is\n*One Call Away.*",
+  "text": "Free 30-min strategy call. No contracts. No fluff. Just real results for your brand.",
+  "stats": [
+    {
+      "number": "60",
+      "suffix": "+",
+      "label": "Projects"
+    },
+    {
+      "number": "30",
+      "suffix": "+",
+      "label": "Happy Clients"
+    },
+    {
+      "number": "4.9",
+      "suffix": "★",
+      "label": "Average Rating"
+    }
+  ],
+  "primary_button": "Book a Free Strategy Call →",
+  "secondary_button": "View Our Work"
+}

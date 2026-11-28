@@ -1,0 +1,54 @@
+{
+  "badge": "Business Growth Agency",
+  "intro_line": "We Help Your",
+  "headline": [
+    "*Business* in",
+    "Increasing",
+    "*Profits*"
+  ],
+  "subtitle": "Business consulting, branding, social media marketing, SEO, and digital experiences crafted for businesses in U.K. and across the globe.",
+  "primary_button": "View Portfolio",
+  "secondary_button": "Start a Project →",
+  "stats": [
+    {
+      "number": "60",
+      "suffix": "+",
+      "label": "Projects"
+    },
+    {
+      "number": "30",
+      "suffix": "+",
+      "label": "Clients"
+    },
+    {
+      "number": "4.9",
+      "suffix": "★",
+      "label": "Star Rating"
+    }
+  ],
+  "slides": [
+    {
+      "image": "/assets/img/portfolio/luxe.jpg",
+      "title": "Luxe Studio",
+      "category": "Branding"
+    },
+    {
+      "image": "/assets/img/portfolio/fintech.jpg",
+      "title": "Fintech App",
+      "category": "UI/UX Design"
+    },
+    {
+      "image": "/assets/img/portfolio/skincare.jpg",
+      "title": "Skincare Line",
+      "category": "Packaging"
+    },
+    {
+      "image": "/assets/img/portfolio/fashion.jpg",
+      "title": "Fashion Brand",
+      "category": "Social Media"
+    }
+  ],
+  "trusted_label": "Trusted by",
+  "trusted_value": "50+ Brands",
+  "availability_label": "Available for Projects"
+}
