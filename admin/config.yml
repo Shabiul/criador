@@ -305,6 +305,37 @@ collections:
   - name: settings
     label: "Site settings"
     files:
+      - name: design
+        label: "Design: colours, fonts & text sizes"
+        file: content/theme.json
+        fields:
+          - label: "Colours"
+            name: colors
+            widget: object
+            fields:
+              - { label: "Main colour", name: brand, widget: color, allowInput: true, default: "#8B31C7", hint: "Buttons, highlighted words, links, icons. Original: #8B31C7" }
+              - { label: "Main colour — darker (button hover)", name: brand_dark, widget: color, allowInput: true, default: "#7A28B0", hint: "Original: #7A28B0" }
+              - { label: "Main colour — lighter (gradients)", name: brand_light, widget: color, allowInput: true, default: "#A040E0", hint: "Original: #A040E0" }
+              - { label: "Page background", name: background, widget: color, allowInput: true, default: "#F2EDE6", hint: "Original: #F2EDE6" }
+              - { label: "Soft background (form fields, shapes)", name: soft, widget: color, allowInput: true, default: "#D6CFC4", hint: "Original: #D6CFC4" }
+              - { label: "Headings and main text", name: heading_text, widget: color, allowInput: true, default: "#2E2A26", hint: "Original: #2E2A26" }
+              - { label: "Article text (blog, legal pages)", name: body_text, widget: color, allowInput: true, default: "#4A4540", hint: "Original: #4A4540" }
+              - { label: "Secondary text (descriptions, labels)", name: muted_text, widget: color, allowInput: true, default: "#8C857C", hint: "Original: #8C857C" }
+              - { label: "Dark sections (loading screen, banner)", name: dark_sections, widget: color, allowInput: true, default: "#2E2A26", hint: "Original: #2E2A26" }
+              - { label: "Footer background", name: footer, widget: color, allowInput: true, default: "#1E1B18", hint: "Original: #1E1B18" }
+          - label: "Fonts"
+            name: fonts
+            widget: object
+            fields:
+              - { label: "Body text font", name: body, widget: select, default: "Inter", options: ["Inter", "Poppins", "Montserrat", "DM Sans", "Manrope", "Plus Jakarta Sans", "Outfit", "Space Grotesk", "Sora", "Raleway", "Lato", "Open Sans", "Roboto", "Nunito", "Work Sans", "Playfair Display", "Lora", "Merriweather", "DM Serif Display", "Libre Baskerville"], hint: "Free Google Fonts. Original: Inter" }
+              - { label: "Headings font", name: heading, widget: select, default: "Inter", options: ["Inter", "Poppins", "Montserrat", "DM Sans", "Manrope", "Plus Jakarta Sans", "Outfit", "Space Grotesk", "Sora", "Raleway", "Lato", "Open Sans", "Roboto", "Nunito", "Work Sans", "Playfair Display", "Lora", "Merriweather", "DM Serif Display", "Libre Baskerville"], hint: "Used for all titles. Original: Inter" }
+          - label: "Text sizes"
+            name: sizes
+            widget: object
+            fields:
+              - { label: "Body text size (%)", name: body_scale, widget: number, value_type: int, min: 80, max: 130, step: 5, default: 100, hint: "100 = original size. 110 makes paragraphs, buttons and labels 10% bigger." }
+              - { label: "Headings size (%)", name: heading_scale, widget: number, value_type: int, min: 70, max: 130, step: 5, default: 100, hint: "100 = original size. Lower it if long titles wrap too much on phones." }
+
       - name: settings
         label: "Contact details, menu, footer & SEO"
         file: content/settings.json

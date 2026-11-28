@@ -171,9 +171,9 @@
     function paint() {
       var solid = window.scrollY > 30 || menuOpen;
       nav.classList.toggle('backdrop-blur-2xl', solid);
-      nav.classList.toggle('bg-[#F2EDE6]/85', solid);
+      nav.classList.toggle('bg-cream/85', solid);
       nav.classList.toggle('border-b', solid);
-      nav.classList.toggle('border-[#8C857C]/15', solid);
+      nav.classList.toggle('border-muted/15', solid);
       nav.classList.toggle('shadow-sm', solid);
       nav.classList.toggle('shadow-black/5', solid);
       if (ping) ping.classList.toggle('hidden', window.scrollY <= 30);
@@ -204,10 +204,10 @@
         if (!e.isIntersecting) return;
         links.forEach(function (l) {
           var active = l.getAttribute('data-nav-link') === e.target.id;
-          l.classList.toggle('text-[#8B31C7]', active);
+          l.classList.toggle('text-brand', active);
           l.classList.toggle('font-semibold', active);
-          l.classList.toggle('text-[#8C857C]', !active);
-          l.classList.toggle('hover:text-[#2E2A26]', !active);
+          l.classList.toggle('text-muted', !active);
+          l.classList.toggle('hover:text-ink', !active);
         });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
@@ -261,15 +261,15 @@
         $$('[data-dot]', c).forEach(function (d, n) {
           var on = n === i;
           var big = d.hasAttribute('data-dot-lg');
-          d.classList.toggle('bg-[#8B31C7]', on);
-          d.classList.toggle('bg-[#8C857C]/30', !on);
+          d.classList.toggle('bg-brand', on);
+          d.classList.toggle('bg-muted/30', !on);
           d.classList.toggle(big ? 'w-6' : 'w-5', on);
           d.classList.toggle(big ? 'w-2' : 'w-1.5', !on);
           d.setAttribute('aria-current', on ? 'true' : 'false');
         });
         $$('[data-thumb]', c).forEach(function (t, n) {
           var on = n === i;
-          t.classList.toggle('border-[#8B31C7]', on);
+          t.classList.toggle('border-brand', on);
           t.classList.toggle('border-transparent', !on);
           t.classList.toggle('opacity-40', !on);
         });
@@ -310,7 +310,7 @@
     if (!wrap || !light || isTouch) return;
     wrap.addEventListener('mousemove', function (e) {
       var r = wrap.getBoundingClientRect();
-      light.style.background = 'radial-gradient(400px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, rgba(139,49,199,0.12), transparent 70%)';
+      light.style.background = 'radial-gradient(400px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 70%)';
     });
     wrap.addEventListener('mouseenter', function () { light.style.opacity = '1'; });
     wrap.addEventListener('mouseleave', function () { light.style.opacity = '0'; });
@@ -328,8 +328,8 @@
         tabs.forEach(function (t) {
           var on = t === tab;
           t.setAttribute('aria-pressed', String(on));
-          ['bg-[#8B31C7]', 'text-white', 'shadow-md', 'shadow-[#8B31C7]/25'].forEach(function (c) { t.classList.toggle(c, on); });
-          ['bg-[#2E2A26]/5', 'text-[#8C857C]', 'hover:text-[#2E2A26]', 'hover:bg-[#2E2A26]/10'].forEach(function (c) { t.classList.toggle(c, !on); });
+          ['bg-brand', 'text-white', 'shadow-md', 'shadow-brand/25'].forEach(function (c) { t.classList.toggle(c, on); });
+          ['bg-ink/5', 'text-muted', 'hover:text-ink', 'hover:bg-ink/10'].forEach(function (c) { t.classList.toggle(c, !on); });
         });
         grid.classList.add('is-out');
         setTimeout(function () {
@@ -379,16 +379,16 @@
         var on = n === i;
         d.classList.toggle('w-16', on);
         d.classList.toggle('w-2', !on);
-        d.classList.toggle('hover:bg-[#8C857C]/50', !on);
-        d.innerHTML = on ? '<span class="progress-fill absolute inset-y-0 left-0 bg-[#8B31C7] rounded-full"></span>' : '';
+        d.classList.toggle('hover:bg-muted/50', !on);
+        d.innerHTML = on ? '<span class="progress-fill absolute inset-y-0 left-0 bg-brand rounded-full"></span>' : '';
       });
       data.forEach(function (card, n) {
         var on = n === i;
-        card.classList.toggle('border-[#8B31C7]/35', on);
+        card.classList.toggle('border-brand/35', on);
         card.classList.toggle('shadow-md', on);
-        card.classList.toggle('shadow-[#8B31C7]/10', on);
+        card.classList.toggle('shadow-brand/10', on);
         card.classList.toggle('border-transparent', !on);
-        card.classList.toggle('hover:border-[#8C857C]/20', !on);
+        card.classList.toggle('hover:border-muted/20', !on);
       });
       clearTimeout(timer);
       timer = setTimeout(function () { render((active + 1) % data.length); }, INTERVAL);

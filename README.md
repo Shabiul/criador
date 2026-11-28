@@ -10,7 +10,7 @@ src/pages/*.html ─┼──  node build.js  ──►  dist/  (plain HTML, ser
 src/partials/    ─┘
 ```
 
-- **Content** (blog posts, all text, images, services, portfolio, reviews, FAQ, contact details, menu, footer, SEO, legal pages) lives in JSON files in [`content/`](content/).
+- **Content and design** (colours, fonts, text sizes, blog posts, all text, images, services, portfolio, reviews, FAQ, contact details, menu, footer, SEO, legal pages) lives in JSON files in [`content/`](content/).
 - **The client edits it at `/admin`** ([Decap CMS](https://decapcms.org), free and open source). Pressing **Publish** saves the change to GitHub, then Vercel rebuilds the site. The change is live in about a minute.
 - **`build.js`** fills the HTML templates in `src/` with the content and writes the finished site to `dist/`. It has no dependencies and takes under a second.
 - **Blog posts** are written in `/admin → Blog posts`. Each post gets its own page at `/blogs/<post-name>`, and the newest three appear on the home page.
@@ -21,6 +21,7 @@ src/partials/    ─┘
 admin/                 The /admin editor: index.html + config.yml (which fields are editable)
 content/               Editable content (JSON); changed through /admin
   posts/*.json         Blog posts (one file per post; the file name is the web address)
+  theme.json           Design: colours, fonts, text sizes
   settings.json        Contact details, social links, menu, footer, SEO, business details
   home/*.json          One file per home-page section
   blog.json            Text on the blog pages
@@ -54,6 +55,8 @@ build.js               The build script
 3. Edit the text or images. Lists (services, projects, reviews, FAQ …) can be added to, removed, and reordered by dragging.
 4. Click **Publish → Publish now**. The live site updates in about a minute.
 
+**Changing the look:** *Site settings → Design* has the colours (with the original values in each hint), the fonts for body text and headings (20 free Google Fonts), and two size controls in % (100 = original).
+
 Tips shown in the editor:
 - Put `*stars*` around words in a title to show them in purple, for example `Our *Services*`.
 - In multi-line titles, press Enter for a new line.
@@ -66,6 +69,7 @@ npx serve dist                      # preview at http://localhost:3000
 ```
 
 - **Edit content locally through the admin:** run `npx decap-server` in the repo root, then open `http://localhost:3000/admin/`. Changes are written straight to `content/`.
+- **Colours in code:** use the theme names, not hex codes, so the Design settings keep working: `text-brand`, `bg-brand/10`, `bg-cream`, `text-ink`, `text-muted`, `bg-dark`, `bg-night`, `bg-sand`, `text-ink-soft`, `hover:bg-brand-dark`. They are defined in `assets/css/tailwind.input.css`, and `build.js` (`buildTheme`) writes the chosen values into each page. To offer another font, add it to `FONTS` in `build.js` and to the two font lists in `admin/config.yml`.
 - **Changing layout or styles:** edit `src/` and `assets/`. If you add or change Tailwind classes, rebuild the stylesheet and commit it:
 
   ```sh

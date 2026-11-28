@@ -1,0 +1,22 @@
+{
+  "colors": {
+    "brand": "#8B31C7",
+    "brand_dark": "#7A28B0",
+    "brand_light": "#A040E0",
+    "background": "#F2EDE6",
+    "soft": "#D6CFC4",
+    "heading_text": "#2E2A26",
+    "body_text": "#4A4540",
+    "muted_text": "#8C857C",
+    "dark_sections": "#2E2A26",
+    "footer": "#1E1B18"
+  },
+  "fonts": {
+    "body": "Inter",
+    "heading": "Inter"
+  },
+  "sizes": {
+    "body_scale": 100,
+    "heading_scale": 100
+  }
+}

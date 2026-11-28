@@ -27,77 +27,77 @@
 <body class="font-sans">
 
 <!-- ═══ Preloader ═══ -->
-<div id="preloader" data-words="{{site.preloader_words_json}}" class="fixed inset-0 z-[99999] bg-[#2E2A26] flex-col items-center justify-center" aria-hidden="true">
+<div id="preloader" data-words="{{site.preloader_words_json}}" class="fixed inset-0 z-[99999] bg-dark flex-col items-center justify-center" aria-hidden="true">
   <div class="mb-8" data-reveal="up" style="--dist:20px;--dur:.5s">
     <img src="{{site.logo}}" alt="" class="h-10 w-auto brightness-0 invert">
   </div>
   <div class="h-8 overflow-hidden mb-10">
-    <p id="preloader-word" class="preloader-word text-[#8B31C7] text-sm font-semibold tracking-[4px] uppercase text-center">{{site.preloader_first}}</p>
+    <p id="preloader-word" class="preloader-word text-brand text-sm font-semibold tracking-[4px] uppercase text-center">{{site.preloader_first}}</p>
   </div>
   <div class="w-48 h-[2px] bg-white/10 rounded-full overflow-hidden">
-    <div id="preloader-bar" class="h-full bg-[#8B31C7] rounded-full transition-[width] duration-100" style="width:0%"></div>
+    <div id="preloader-bar" class="h-full bg-brand rounded-full transition-[width] duration-100" style="width:0%"></div>
   </div>
   <p id="preloader-count" class="preloader-count mt-4 text-white/30 text-xs font-mono">0%</p>
 </div>
 
-<main class="bg-[#F2EDE6] text-[#2E2A26] overflow-hidden">
+<main class="bg-cream text-ink overflow-hidden">
 
   {{> nav}}
 
   <!-- ═══ Side rails ═══ -->
   <div class="fixed left-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-5">
-    <div class="w-px h-16 bg-[#8C857C]/30"></div>
-    <a href="#portfolio" class="text-[10px] font-semibold text-[#8C857C] hover:text-[#8B31C7] tracking-[4px] uppercase transition-colors duration-200" style="writing-mode: vertical-rl; transform: rotate(180deg)">{{site.nav.side_left_label}}</a>
-    <div class="w-px h-16 bg-[#8C857C]/30"></div>
+    <div class="w-px h-16 bg-muted/30"></div>
+    <a href="#portfolio" class="text-[calc(10px*var(--scale-body,1))] font-semibold text-muted hover:text-brand tracking-[4px] uppercase transition-colors duration-200" style="writing-mode: vertical-rl; transform: rotate(180deg)">{{site.nav.side_left_label}}</a>
+    <div class="w-px h-16 bg-muted/30"></div>
   </div>
   <div class="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-5">
-    <div class="w-px h-16 bg-[#8C857C]/30"></div>
-    <a href="{{site.social.linkedin}}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-[#8C857C] hover:text-[#8B31C7] transition-colors duration-200">
+    <div class="w-px h-16 bg-muted/30"></div>
+    <a href="{{site.social.linkedin}}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-muted hover:text-brand transition-colors duration-200">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
     </a>
-    <div class="w-px h-6 bg-[#8C857C]/20"></div>
-    <a href="#contact" class="text-[10px] font-semibold text-[#8C857C] hover:text-[#8B31C7] tracking-[4px] uppercase transition-colors duration-200" style="writing-mode: vertical-rl">{{site.nav.side_right_label}}</a>
-    <div class="w-px h-16 bg-[#8C857C]/30"></div>
+    <div class="w-px h-6 bg-muted/20"></div>
+    <a href="#contact" class="text-[calc(10px*var(--scale-body,1))] font-semibold text-muted hover:text-brand tracking-[4px] uppercase transition-colors duration-200" style="writing-mode: vertical-rl">{{site.nav.side_right_label}}</a>
+    <div class="w-px h-16 bg-muted/30"></div>
   </div>
 
   <!-- ═══ Hero ═══ -->
   <section class="min-h-screen flex flex-col justify-center px-4 md:px-6 relative overflow-hidden pt-20">
     <div class="absolute inset-0 pointer-events-none z-0" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E&quot;); background-repeat: repeat; background-size: 128px 128px; opacity: .5"></div>
-    <div class="orb-a absolute top-1/4 -left-32 w-96 h-96 rounded-full blur-3xl" style="background: rgba(139,49,199,0.10)"></div>
-    <div class="orb-b absolute bottom-1/4 -right-32 w-96 h-96 rounded-full blur-3xl" style="background: #D6CFC4"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#8B31C718,transparent)]"></div>
+    <div class="orb-a absolute top-1/4 -left-32 w-96 h-96 rounded-full blur-3xl" style="background: color-mix(in srgb, var(--color-brand) 10%, transparent)"></div>
+    <div class="orb-b absolute bottom-1/4 -right-32 w-96 h-96 rounded-full blur-3xl" style="background: var(--color-sand)"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,color-mix(in_srgb,var(--color-brand)_9%,transparent),transparent)]"></div>
 
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-20 items-center relative z-10 w-full py-6 md:py-12">
       <div>
-        <div data-reveal="up" style="--dist:16px;--dur:.6s" class="inline-flex items-center gap-2 mb-6 md:mb-8 px-4 py-2 rounded-full border border-[#8B31C7]/30 bg-[#8B31C7]/8 shadow-sm shadow-[#8B31C7]/10">
-          <span class="pulse-dot w-2 h-2 rounded-full bg-[#8B31C7]"></span>
-          <p class="uppercase tracking-[3px] text-[#8B31C7] text-[11px] font-bold">{{home.hero.badge}}</p>
+        <div data-reveal="up" style="--dist:16px;--dur:.6s" class="inline-flex items-center gap-2 mb-6 md:mb-8 px-4 py-2 rounded-full border border-brand/30 bg-brand/8 shadow-sm shadow-brand/10">
+          <span class="pulse-dot w-2 h-2 rounded-full bg-brand"></span>
+          <p class="uppercase tracking-[3px] text-brand text-[calc(11px*var(--scale-body,1))] font-bold">{{home.hero.badge}}</p>
         </div>
 
-        <h1 class="text-5xl md:text-6xl lg:text-[5.25rem] font-black leading-[1.05] tracking-tight text-[#2E2A26] relative">
-          <span class="block text-2xl md:text-3xl lg:text-4xl font-medium text-[#8C857C] tracking-wide mb-2"><span data-text-reveal data-delay="0.1">{{home.hero.intro_line}}</span></span>
+        <h1 class="text-5xl md:text-6xl lg:text-[calc(5.25rem*var(--scale-heading,1))] font-black leading-[1.05] tracking-tight text-ink relative">
+          <span class="block text-2xl md:text-3xl lg:text-4xl font-medium text-muted tracking-wide mb-2"><span data-text-reveal data-delay="0.1">{{home.hero.intro_line}}</span></span>
           {{#each home.hero.lines}}
           <span class="block">{{#each segments}}<span data-text-reveal data-delay="{{delay}}" data-char-class="{{char_class}}">{{text}}</span> {{/each}}</span>
           {{/each}}
           <span aria-hidden="true" class="hero-shimmer pointer-events-none absolute inset-0"></span>
         </h1>
 
-        <p data-reveal="blur-up" style="--delay:.75s;--dur:.8s" class="mt-6 md:mt-8 text-[#8C857C] text-base md:text-lg leading-relaxed max-w-md">{{home.hero.subtitle}}</p>
+        <p data-reveal="blur-up" style="--delay:.75s;--dur:.8s" class="mt-6 md:mt-8 text-muted text-base md:text-lg leading-relaxed max-w-md">{{home.hero.subtitle}}</p>
 
         <div data-reveal="up" style="--dist:20px;--delay:.95s;--dur:.6s" class="flex flex-wrap gap-3 md:gap-4 mt-8 md:mt-10">
           <div data-magnetic>
-            <a href="#portfolio" class="inline-block px-7 md:px-9 py-3.5 md:py-4 bg-[#8B31C7] hover:bg-[#7A28B0] text-white rounded-full text-sm md:text-base font-semibold transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-[#8B31C7]/25">{{home.hero.primary_button}}</a>
+            <a href="#portfolio" class="inline-block px-7 md:px-9 py-3.5 md:py-4 bg-brand hover:bg-brand-dark text-white rounded-full text-sm md:text-base font-semibold transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-brand/25">{{home.hero.primary_button}}</a>
           </div>
           <div data-magnetic>
-            <a href="#contact" class="inline-block px-7 md:px-9 py-3.5 md:py-4 border border-[#8C857C]/35 rounded-full text-sm md:text-base font-semibold text-[#2E2A26] hover:bg-[#2E2A26]/5 hover:border-[#8C857C]/60 transition-all duration-200">{{home.hero.secondary_button}}</a>
+            <a href="#contact" class="inline-block px-7 md:px-9 py-3.5 md:py-4 border border-muted/35 rounded-full text-sm md:text-base font-semibold text-ink hover:bg-ink/5 hover:border-muted/60 transition-all duration-200">{{home.hero.secondary_button}}</a>
           </div>
         </div>
 
-        <div class="flex gap-8 md:gap-12 mt-6 md:mt-8 pt-4 md:pt-6 border-t border-[#8C857C]/15">
+        <div class="flex gap-8 md:gap-12 mt-6 md:mt-8 pt-4 md:pt-6 border-t border-muted/15">
           {{#each home.hero.stats}}
           <div data-reveal="up" style="--dist:16px;--delay:{{delay}}s;--dur:.5s">
-            <p class="text-2xl md:text-3xl font-black text-[#2E2A26]"><span{{#if count_to}} data-count-to="{{count_to}}" data-suffix="{{suffix}}"{{/if}}>{{display}}</span></p>
-            <p class="text-[#8C857C] text-xs md:text-sm mt-1">{{label}}</p>
+            <p class="text-2xl md:text-3xl font-black text-ink"><span{{#if count_to}} data-count-to="{{count_to}}" data-suffix="{{suffix}}"{{/if}}>{{display}}</span></p>
+            <p class="text-muted text-xs md:text-sm mt-1">{{label}}</p>
           </div>
           {{/each}}
         </div>
@@ -106,26 +106,26 @@
       <!-- Right: 3D tilt preview card -->
       <div data-reveal="blur-right" data-tilt="6" style="--delay:.3s;--dur:1.1s" class="relative hidden lg:flex items-center justify-center">
         <div data-tilt-target style="transform-style: preserve-3d">
-          <div data-carousel class="glass rounded-[40px] p-4 relative overflow-hidden border border-[#8C857C]/20">
+          <div data-carousel class="glass rounded-[40px] p-4 relative overflow-hidden border border-muted/20">
             <div class="relative w-full h-72 rounded-2xl overflow-hidden">
               {{#each home.hero.slides}}
               <img src="{{image}}" alt="{{title}}" data-category="{{category}}" class="slide-img{{#if @first}} is-active{{/if}} absolute inset-0 w-full h-full object-cover">
               {{/each}}
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5">
                 <div data-caption class="swap">
-                  <p data-caption-cat class="text-[10px] uppercase tracking-widest text-[#8B31C7] mb-1">{{home.hero.first_slide.category}}</p>
+                  <p data-caption-cat class="text-[calc(10px*var(--scale-body,1))] uppercase tracking-widest text-brand mb-1">{{home.hero.first_slide.category}}</p>
                   <p data-caption-title class="text-white font-black text-xl">{{home.hero.first_slide.title}}</p>
                 </div>
               </div>
             </div>
             <div class="flex justify-center gap-2 mt-4">
               {{#each home.hero.slides}}
-              <button type="button" data-dot="{{@index}}" data-dot-lg aria-label="Show {{title}}" class="h-1.5 rounded-full transition-all duration-300 {{#if @first}}w-6 bg-[#8B31C7]{{else}}w-2 bg-[#8C857C]/30{{/if}}"></button>
+              <button type="button" data-dot="{{@index}}" data-dot-lg aria-label="Show {{title}}" class="h-1.5 rounded-full transition-all duration-300 {{#if @first}}w-6 bg-brand{{else}}w-2 bg-muted/30{{/if}}"></button>
               {{/each}}
             </div>
             <div class="flex gap-2 mt-3">
               {{#each home.hero.slides}}
-              <button type="button" data-thumb="{{@index}}" class="flex-1 h-14 rounded-xl overflow-hidden border-2 transition-all duration-200 hover:opacity-70 {{#if @first}}border-[#8B31C7]{{else}}border-transparent opacity-40{{/if}}"><img src="{{image}}" alt="{{title}}" class="w-full h-full object-cover"></button>
+              <button type="button" data-thumb="{{@index}}" class="flex-1 h-14 rounded-xl overflow-hidden border-2 transition-all duration-200 hover:opacity-70 {{#if @first}}border-brand{{else}}border-transparent opacity-40{{/if}}"><img src="{{image}}" alt="{{title}}" class="w-full h-full object-cover"></button>
               {{/each}}
             </div>
           </div>
@@ -133,17 +133,17 @@
 
         <div class="absolute -top-6 -right-6" data-reveal="up" style="--dist:20px;--delay:1.2s;--dur:.8s">
           <div class="bob" style="--bob-delay:1.2s">
-            <div class="glass rounded-2xl px-5 py-4 border border-[#8C857C]/20">
-              <p class="text-xs text-[#8C857C]">{{home.hero.trusted_label}}</p>
+            <div class="glass rounded-2xl px-5 py-4 border border-muted/20">
+              <p class="text-xs text-muted">{{home.hero.trusted_label}}</p>
               <p class="text-2xl font-black gradient-text">{{home.hero.trusted_value}}</p>
             </div>
           </div>
         </div>
         <div class="absolute -bottom-6 -left-6" data-reveal="up" style="--dist:20px;--delay:1.4s;--dur:.8s">
           <div class="bob" style="--bob-delay:1.4s">
-            <div class="glass rounded-2xl px-5 py-4 flex items-center gap-3 border border-[#8C857C]/20">
+            <div class="glass rounded-2xl px-5 py-4 flex items-center gap-3 border border-muted/20">
               <div class="pulse-dot-sm w-3 h-3 rounded-full bg-green-500"></div>
-              <p class="text-sm font-semibold text-[#2E2A26]">{{home.hero.availability_label}}</p>
+              <p class="text-sm font-semibold text-ink">{{home.hero.availability_label}}</p>
             </div>
           </div>
         </div>
@@ -152,21 +152,21 @@
 
     <!-- Mobile mini-card -->
     <div data-reveal="up" style="--dist:20px;--delay:1.1s;--dur:.8s" class="lg:hidden mx-auto w-full max-w-sm mb-8 relative z-10">
-      <div data-carousel class="glass rounded-3xl p-3 border border-[#8C857C]/20">
+      <div data-carousel class="glass rounded-3xl p-3 border border-muted/20">
         <div class="relative w-full h-44 rounded-2xl overflow-hidden">
           {{#each home.hero.slides}}
           <img src="{{image}}" alt="{{title}}" data-category="{{category}}" class="slide-img{{#if @first}} is-active{{/if}} absolute inset-0 w-full h-full object-cover">
           {{/each}}
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
             <div data-caption class="swap">
-              <p data-caption-cat class="text-[9px] uppercase tracking-widest text-[#8B31C7]">{{home.hero.first_slide.category}}</p>
+              <p data-caption-cat class="text-[calc(9px*var(--scale-body,1))] uppercase tracking-widest text-brand">{{home.hero.first_slide.category}}</p>
               <p data-caption-title class="text-white font-black text-base">{{home.hero.first_slide.title}}</p>
             </div>
           </div>
         </div>
         <div class="flex justify-center gap-2 mt-3">
           {{#each home.hero.slides}}
-          <button type="button" data-dot="{{@index}}" aria-label="Show {{title}}" class="h-1 rounded-full transition-all duration-300 {{#if @first}}w-5 bg-[#8B31C7]{{else}}w-1.5 bg-[#8C857C]/30{{/if}}"></button>
+          <button type="button" data-dot="{{@index}}" aria-label="Show {{title}}" class="h-1 rounded-full transition-all duration-300 {{#if @first}}w-5 bg-brand{{else}}w-1.5 bg-muted/30{{/if}}"></button>
           {{/each}}
         </div>
       </div>
@@ -177,13 +177,13 @@
   <section class="pt-12 pb-0 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6">
       <div data-reveal="up" style="--dist:20px;--dur:.6s" class="text-center mb-8">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-3">{{home.clients.eyebrow}}</p>
-        <h2 class="text-4xl lg:text-5xl font-black text-[#2E2A26]">{{{home.clients.title_html}}}</h2>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-3">{{home.clients.eyebrow}}</p>
+        <h2 class="text-4xl lg:text-5xl font-black text-ink">{{{home.clients.title_html}}}</h2>
       </div>
     </div>
     <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#F2EDE6] to-transparent z-10"></div>
-      <div class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#F2EDE6] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-cream to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-cream to-transparent z-10"></div>
       <div class="overflow-hidden">
         <div class="flex w-max gap-4 marquee">
           {{#each home.clients.logos}}
@@ -202,10 +202,10 @@
   <section id="services" class="pt-4 pb-2 md:pt-6 md:pb-4 px-4 md:px-6">
     <div class="max-w-7xl mx-auto">
       <div data-reveal="up" class="mb-12">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-5">{{home.services.eyebrow}}</p>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-5">{{home.services.eyebrow}}</p>
         <div class="flex items-end justify-between flex-wrap gap-8">
-          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2E2A26]">{{#each home.services.title_segments}}{{#if highlighted}}<span class="text-[#8B31C7]"><span data-text-reveal data-delay="{{delay}}">{{text}}</span></span>{{else}}<span data-text-reveal data-delay="{{delay}}">{{text}}</span>{{/if}} {{/each}}</h2>
-          <p class="text-[#8C857C] max-w-[260px] text-base leading-relaxed border-l-2 border-[#8B31C7]/30 pl-4">{{home.services.intro}}</p>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-ink">{{#each home.services.title_segments}}{{#if highlighted}}<span class="text-brand"><span data-text-reveal data-delay="{{delay}}">{{text}}</span></span>{{else}}<span data-text-reveal data-delay="{{delay}}">{{text}}</span>{{/if}} {{/each}}</h2>
+          <p class="text-muted max-w-[260px] text-base leading-relaxed border-l-2 border-brand/30 pl-4">{{home.services.intro}}</p>
         </div>
       </div>
 
@@ -214,15 +214,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {{#each home.services.items}}
           <div data-reveal="up" style="--delay:{{delay}}s;--dur:.6s" class="h-full">
-            <div data-tilt="8" data-perspective="800" class="group rounded-2xl overflow-hidden cursor-pointer border border-[#8C857C]/15 hover:border-[#8B31C7]/30 hover:shadow-xl transition-all duration-300 h-full">
-              <div class="relative overflow-hidden h-40 bg-[#8B31C7]/10">
-                {{#if badge}}<div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#8B31C7] text-white tracking-wide shadow-md">{{badge}}</div>{{/if}}
+            <div data-tilt="8" data-perspective="800" class="group rounded-2xl overflow-hidden cursor-pointer border border-muted/15 hover:border-brand/30 hover:shadow-xl transition-all duration-300 h-full">
+              <div class="relative overflow-hidden h-40 bg-brand/10">
+                {{#if badge}}<div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[calc(10px*var(--scale-body,1))] font-bold bg-brand text-white tracking-wide shadow-md">{{badge}}</div>{{/if}}
                 {{#if image}}<img src="{{image}}" alt="{{title}}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">{{/if}}
               </div>
               <div class="glass p-6 h-full">
-                <h3 class="text-base font-bold mb-2 text-[#2E2A26]">{{title}}</h3>
-                <p class="text-[#8C857C] leading-relaxed text-sm">{{description}}</p>
-                <a href="#contact" class="mt-4 text-[#8B31C7] text-sm font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300">
+                <h3 class="text-base font-bold mb-2 text-ink">{{title}}</h3>
+                <p class="text-muted leading-relaxed text-sm">{{description}}</p>
+                <a href="#contact" class="mt-4 text-brand text-sm font-medium flex items-center gap-1.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300">
                   {{home.services.link_label}}
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -239,21 +239,21 @@
   <section id="portfolio" class="py-4 md:py-6 px-4 md:px-6">
     <div class="max-w-7xl mx-auto">
       <div data-reveal="up" class="mb-5">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-5">{{home.portfolio.eyebrow}}</p>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2E2A26]">{{{home.portfolio.title_html}}}</h2>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-5">{{home.portfolio.eyebrow}}</p>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-ink">{{{home.portfolio.title_html}}}</h2>
       </div>
 
       <div data-reveal="up" style="--dist:16px;--dur:.5s" class="flex flex-wrap gap-2 mb-8">
-        <button type="button" data-filter="All" aria-pressed="true" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-[#8B31C7] text-white shadow-md shadow-[#8B31C7]/25">{{home.portfolio.all_filter_label}}</button>
+        <button type="button" data-filter="All" aria-pressed="true" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-brand text-white shadow-md shadow-brand/25">{{home.portfolio.all_filter_label}}</button>
         {{#each home.portfolio.categories}}
-        <button type="button" data-filter="{{this}}" aria-pressed="false" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-[#2E2A26]/5 text-[#8C857C] hover:text-[#2E2A26] hover:bg-[#2E2A26]/10">{{this}}</button>
+        <button type="button" data-filter="{{this}}" aria-pressed="false" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-ink/5 text-muted hover:text-ink hover:bg-ink/10">{{this}}</button>
         {{/each}}
       </div>
 
       <div id="portfolio-grid" class="swap grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {{#each home.portfolio.items}}
         <div data-reveal="up" data-category="{{category}}" style="--dist:50px;--delay:{{delay}}s;--accent-delay:{{accent_delay}}s">
-          <div data-tilt="6" class="group relative overflow-hidden rounded-3xl cursor-pointer h-[420px] transition-transform duration-300 bg-[#2E2A26]">
+          <div data-tilt="6" class="group relative overflow-hidden rounded-3xl cursor-pointer h-[420px] transition-transform duration-300 bg-dark">
             <img src="{{image}}" alt="{{title}}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 group-hover:from-black/90 transition-all duration-500"></div>
             <div class="accent-line absolute inset-x-0 top-0 h-1" style="background: {{color}}"></div>
@@ -273,12 +273,12 @@
         {{/each}}
       </div>
 
-      <div data-reveal="up" style="--dist:20px;--delay:.3s;--dur:.6s" class="mt-4 md:mt-6 glass rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-[#8B31C7]/10">
+      <div data-reveal="up" style="--dist:20px;--delay:.3s;--dur:.6s" class="mt-4 md:mt-6 glass rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-brand/10">
         <div>
-          <p class="text-xl font-black text-[#2E2A26]">{{home.portfolio.cta_title}}</p>
-          <p class="text-[#8C857C] text-sm mt-1">{{home.portfolio.cta_text}}</p>
+          <p class="text-xl font-black text-ink">{{home.portfolio.cta_title}}</p>
+          <p class="text-muted text-sm mt-1">{{home.portfolio.cta_text}}</p>
         </div>
-        <a href="#contact" class="px-8 py-4 bg-[#8B31C7] hover:bg-[#7A28B0] text-white rounded-full text-sm font-semibold transition-all hover:scale-105 active:scale-95 whitespace-nowrap inline-block">{{home.portfolio.cta_button}}</a>
+        <a href="#contact" class="px-8 py-4 bg-brand hover:bg-brand-dark text-white rounded-full text-sm font-semibold transition-all hover:scale-105 active:scale-95 whitespace-nowrap inline-block">{{home.portfolio.cta_button}}</a>
       </div>
     </div>
   </section>
@@ -287,28 +287,28 @@
   <section id="about" class="py-4 md:py-6 px-4 md:px-6" itemscope itemtype="https://schema.org/Organization">
     <div class="max-w-7xl mx-auto">
       <div data-reveal="up" style="--dist:20px;--dur:.6s" class="mb-4 md:mb-6">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-5">{{home.about.eyebrow}}</p>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-5">{{home.about.eyebrow}}</p>
         <div class="flex items-end justify-between flex-wrap gap-6">
-          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-[#2E2A26]">{{{home.about.title_html}}}</h2>
-          <p class="text-[#8C857C] max-w-sm leading-relaxed border-l-2 border-[#8B31C7]/30 pl-4">{{home.about.intro}}</p>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-ink">{{{home.about.title_html}}}</h2>
+          <p class="text-muted max-w-sm leading-relaxed border-l-2 border-brand/30 pl-4">{{home.about.intro}}</p>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-12 items-start">
         <div>
-          <p data-reveal="up" style="--dist:20px" class="text-[#2E2A26] text-lg md:text-xl leading-relaxed mb-6">
+          <p data-reveal="up" style="--dist:20px" class="text-ink text-lg md:text-xl leading-relaxed mb-6">
             <span itemprop="name" class="sr-only">{{site.name}}</span>
             <span itemprop="description">{{home.about.description}}</span>
           </p>
           <div class="space-y-4">
             {{#each home.about.values}}
-            <div data-reveal="left" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-5 flex items-start gap-4 border border-transparent hover:border-[#8B31C7]/15 transition-colors duration-300">
-              <div class="w-9 h-9 rounded-xl bg-[#8B31C7]/10 border border-[#8B31C7]/20 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-[#8B31C7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{{{icon_svg}}}</svg>
+            <div data-reveal="left" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-5 flex items-start gap-4 border border-transparent hover:border-brand/15 transition-colors duration-300">
+              <div class="w-9 h-9 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{{{icon_svg}}}</svg>
               </div>
               <div>
-                <p class="font-bold text-[#2E2A26] mb-1">{{title}}</p>
-                <p class="text-[#8C857C] text-sm">{{description}}</p>
+                <p class="font-bold text-ink mb-1">{{title}}</p>
+                <p class="text-muted text-sm">{{description}}</p>
               </div>
             </div>
             {{/each}}
@@ -318,16 +318,16 @@
         <div>
           <div class="grid grid-cols-2 gap-4 mb-6">
             {{#each home.about.stats}}
-            <div data-reveal="up" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-6 text-center border border-transparent hover:border-[#8B31C7]/15 transition-colors duration-300">
-              <h3 class="text-4xl font-black text-[#2E2A26]"><span{{#if count_to}} data-count-to="{{count_to}}" data-suffix="{{suffix}}"{{/if}}>{{display}}</span></h3>
-              <p class="text-[#8C857C] mt-2 text-sm">{{label}}</p>
+            <div data-reveal="up" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-6 text-center border border-transparent hover:border-brand/15 transition-colors duration-300">
+              <h3 class="text-4xl font-black text-ink"><span{{#if count_to}} data-count-to="{{count_to}}" data-suffix="{{suffix}}"{{/if}}>{{display}}</span></h3>
+              <p class="text-muted mt-2 text-sm">{{label}}</p>
             </div>
             {{/each}}
           </div>
 
-          <div data-reveal="up" style="--dist:20px;--delay:.4s" class="glass rounded-2xl p-6 border border-[#8B31C7]/10">
+          <div data-reveal="up" style="--dist:20px;--delay:.4s" class="glass rounded-2xl p-6 border border-brand/10">
             <div class="flex items-center gap-4 mb-4">
-              <span class="inline-flex items-center bg-[#F2EDE6] rounded-sm px-2 py-1">
+              <span class="inline-flex items-center bg-cream rounded-sm px-2 py-1">
                 <img src="{{site.logo}}" alt="{{site.name}}" class="h-6 w-auto" loading="lazy">
               </span>
               <span class="ml-auto text-xs text-green-700 border border-green-400/40 bg-green-50 rounded-full px-3 py-1 flex items-center gap-1.5">
@@ -335,7 +335,7 @@
                 {{home.about.availability_label}}
               </span>
             </div>
-            <p class="text-[#8C857C] text-sm leading-relaxed">{{home.about.card_text}}</p>
+            <p class="text-muted text-sm leading-relaxed">{{home.about.card_text}}</p>
           </div>
         </div>
       </div>
@@ -346,40 +346,40 @@
   <section id="process" class="py-4 md:py-6 px-4 md:px-6">
     <div class="max-w-7xl mx-auto">
       <div data-reveal="up" class="mb-4 md:mb-6">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-5">{{home.process.eyebrow}}</p>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-5">{{home.process.eyebrow}}</p>
         <div class="flex items-end justify-between flex-wrap gap-6">
-          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2E2A26]">{{{home.process.title_html}}}</h2>
-          <p class="text-[#8C857C] max-w-xs text-sm leading-relaxed border-l-2 border-[#8B31C7]/30 pl-4">{{home.process.intro}}</p>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-ink">{{{home.process.title_html}}}</h2>
+          <p class="text-muted max-w-xs text-sm leading-relaxed border-l-2 border-brand/30 pl-4">{{home.process.intro}}</p>
         </div>
       </div>
 
       <div class="relative">
         <div data-reveal="fade" class="hidden lg:block absolute top-8 left-[9%] right-[9%] h-px">
-          <div class="timeline-line h-full bg-gradient-to-r from-transparent via-[#8B31C7]/25 to-transparent"></div>
+          <div class="timeline-line h-full bg-gradient-to-r from-transparent via-brand/25 to-transparent"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
           {{#each home.process.steps}}
           <div data-reveal="up" style="--dist:40px;--delay:{{delay}}s;--dur:.65s" class="group relative">
-            <div class="glass rounded-3xl p-5 h-full hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 border border-transparent hover:border-[#8B31C7]/20">
+            <div class="glass rounded-3xl p-5 h-full hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 border border-transparent hover:border-brand/20">
               <div class="flex items-center gap-3 mb-4">
                 <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-md" style="background: {{color}}"><svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{{icon_svg}}}</svg></div>
-                <span class="text-2xl font-black text-[#8B31C7]/20">{{num}}</span>
+                <span class="text-2xl font-black text-brand/20">{{num}}</span>
               </div>
-              <h3 class="text-base font-black mb-2 text-[#2E2A26] tracking-tight">{{title}}</h3>
-              <p class="text-[#8C857C] text-xs leading-relaxed">{{description}}</p>
+              <h3 class="text-base font-black mb-2 text-ink tracking-tight">{{title}}</h3>
+              <p class="text-muted text-xs leading-relaxed">{{description}}</p>
             </div>
-            {{#if has_arrow}}<div class="hidden lg:flex absolute -right-3 top-8 z-10 w-6 h-6 items-center justify-center text-[#8B31C7]/30 text-lg">›</div>{{/if}}
+            {{#if has_arrow}}<div class="hidden lg:flex absolute -right-3 top-8 z-10 w-6 h-6 items-center justify-center text-brand/30 text-lg">›</div>{{/if}}
           </div>
           {{/each}}
         </div>
       </div>
 
-      <div data-reveal="up" style="--dist:20px;--delay:.5s" class="mt-4 md:mt-6 glass rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4 border border-[#8B31C7]/10">
+      <div data-reveal="up" style="--dist:20px;--delay:.5s" class="mt-4 md:mt-6 glass rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-4 border border-brand/10">
         <div class="flex items-center gap-4">
           <span class="text-2xl">⏱️</span>
-          <p class="text-[#2E2A26] font-semibold">{{{home.process.turnaround_html}}}</p>
+          <p class="text-ink font-semibold">{{{home.process.turnaround_html}}}</p>
         </div>
-        <a href="#contact" class="inline-block px-7 py-3.5 bg-[#8B31C7] text-white rounded-full text-sm font-semibold hover:bg-[#7A28B0] transition-all duration-200 hover:scale-105 active:scale-95 whitespace-nowrap shadow-lg shadow-[#8B31C7]/20">{{home.process.cta_button}}</a>
+        <a href="#contact" class="inline-block px-7 py-3.5 bg-brand text-white rounded-full text-sm font-semibold hover:bg-brand-dark transition-all duration-200 hover:scale-105 active:scale-95 whitespace-nowrap shadow-lg shadow-brand/20">{{home.process.cta_button}}</a>
       </div>
     </div>
   </section>
@@ -388,26 +388,26 @@
   <section id="testimonials" class="pt-4 pb-2 md:pt-6 md:pb-3 px-4 md:px-6 overflow-hidden">
     <div class="max-w-6xl mx-auto">
       <div data-reveal="up" style="--dist:20px;--dur:.6s" class="text-center mb-4 md:mb-5">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-5">{{home.testimonials.eyebrow}}</p>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2E2A26]">{{{home.testimonials.title_html}}}</h2>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-5">{{home.testimonials.eyebrow}}</p>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-ink">{{{home.testimonials.title_html}}}</h2>
       </div>
 
-      <div class="glass rounded-[40px] p-10 lg:p-16 relative overflow-hidden mb-6 border border-[#8C857C]/15">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(139,49,199,0.06),transparent_60%)]"></div>
-        <div class="absolute -top-2 -left-1 text-9xl font-black leading-none select-none pointer-events-none" style="color: rgba(139,49,199,0.07)">"</div>
+      <div class="glass rounded-[40px] p-10 lg:p-16 relative overflow-hidden mb-6 border border-muted/15">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--color-brand)_6%,transparent),transparent_60%)]"></div>
+        <div class="absolute -top-2 -left-1 text-9xl font-black leading-none select-none pointer-events-none" style="color: color-mix(in srgb, var(--color-brand) 7%, transparent)">"</div>
         <div class="relative z-10">
-          <div class="flex justify-center gap-1 mb-5 text-[#8B31C7] text-base" aria-label="5 out of 5 stars">★★★★★</div>
-          <p id="t-quote" class="swap text-xl lg:text-2xl text-[#2E2A26] leading-relaxed mb-5 max-w-4xl mx-auto text-center font-medium" aria-live="polite">&ldquo;{{home.testimonials.first.quote}}&rdquo;</p>
+          <div class="flex justify-center gap-1 mb-5 text-brand text-base" aria-label="5 out of 5 stars">★★★★★</div>
+          <p id="t-quote" class="swap text-xl lg:text-2xl text-ink leading-relaxed mb-5 max-w-4xl mx-auto text-center font-medium" aria-live="polite">&ldquo;{{home.testimonials.first.quote}}&rdquo;</p>
           <div id="t-author" class="swap flex items-center justify-center gap-4">
             <div id="t-initials" class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm shrink-0 text-white" style="background: {{home.testimonials.first.gradient}}">{{home.testimonials.first.initials}}</div>
             <div class="text-left">
-              <p id="t-name" class="font-bold text-[#2E2A26] text-sm">{{home.testimonials.first.name}}</p>
-              <p id="t-role" class="text-[#8C857C] text-xs">{{home.testimonials.first.role}}</p>
+              <p id="t-name" class="font-bold text-ink text-sm">{{home.testimonials.first.name}}</p>
+              <p id="t-role" class="text-muted text-xs">{{home.testimonials.first.role}}</p>
             </div>
           </div>
           <div class="flex justify-center gap-2 mt-5">
             {{#each home.testimonials.items}}
-            <button type="button" data-t-dot aria-label="Review {{@number}}" class="h-1 rounded-full transition-all duration-300 overflow-hidden relative bg-[#8C857C]/25 {{#if @first}}w-16{{else}}w-2 hover:bg-[#8C857C]/50{{/if}}"></button>
+            <button type="button" data-t-dot aria-label="Review {{@number}}" class="h-1 rounded-full transition-all duration-300 overflow-hidden relative bg-muted/25 {{#if @first}}w-16{{else}}w-2 hover:bg-muted/50{{/if}}"></button>
             {{/each}}
           </div>
         </div>
@@ -415,14 +415,14 @@
 
       <div class="grid md:grid-cols-3 gap-3">
         {{#each home.testimonials.items}}
-        <div data-reveal="up" data-review data-quote="{{quote}}" data-name="{{name}}" data-role="{{role}}" data-initials="{{initials}}" data-gradient="{{gradient}}" role="button" tabindex="0" aria-label="Show review from {{name}}" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-5 cursor-pointer transition-all duration-300 border border-transparent hover:border-[#8C857C]/20">
-          <div class="flex gap-0.5 mb-3 text-[#8B31C7] text-xs" aria-hidden="true">★★★★★</div>
-          <p class="text-[#2E2A26] text-sm leading-relaxed line-clamp-3 mb-4">&ldquo;{{quote}}&rdquo;</p>
+        <div data-reveal="up" data-review data-quote="{{quote}}" data-name="{{name}}" data-role="{{role}}" data-initials="{{initials}}" data-gradient="{{gradient}}" role="button" tabindex="0" aria-label="Show review from {{name}}" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="glass rounded-2xl p-5 cursor-pointer transition-all duration-300 border border-transparent hover:border-muted/20">
+          <div class="flex gap-0.5 mb-3 text-brand text-xs" aria-hidden="true">★★★★★</div>
+          <p class="text-ink text-sm leading-relaxed line-clamp-3 mb-4">&ldquo;{{quote}}&rdquo;</p>
           <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0" style="background: {{gradient}}">{{initials}}</div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[calc(10px*var(--scale-body,1))] font-bold shrink-0" style="background: {{gradient}}">{{initials}}</div>
             <div>
-              <p class="text-xs font-semibold text-[#2E2A26]">{{name}}</p>
-              <p class="text-[10px] text-[#8C857C]">{{role}}</p>
+              <p class="text-xs font-semibold text-ink">{{name}}</p>
+              <p class="text-[calc(10px*var(--scale-body,1))] text-muted">{{role}}</p>
             </div>
           </div>
         </div>
@@ -436,10 +436,10 @@
     <div class="max-w-7xl mx-auto">
       <div data-reveal="up" style="--dist:24px" class="flex items-end justify-between flex-wrap gap-6 mb-6">
         <div>
-          <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-3">{{home.blog.eyebrow}}</p>
-          <h2 class="text-4xl md:text-5xl font-black text-[#2E2A26] tracking-tight">{{{home.blog.title_html}}}</h2>
+          <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-3">{{home.blog.eyebrow}}</p>
+          <h2 class="text-4xl md:text-5xl font-black text-ink tracking-tight">{{{home.blog.title_html}}}</h2>
         </div>
-        <a href="blogs.html" class="text-sm font-semibold text-[#8B31C7] hover:underline underline-offset-4 transition-all">{{home.blog.view_all_label}}</a>
+        <a href="blogs.html" class="text-sm font-semibold text-brand hover:underline underline-offset-4 transition-all">{{home.blog.view_all_label}}</a>
       </div>
 
       <!-- The 3 newest posts from /admin → Blog posts (sample cards fill the gaps) -->
@@ -448,16 +448,16 @@
         <div data-reveal="up" style="--delay:{{delay}}s;--dur:.6s">
           {{#if url}}<a href="{{url}}" class="group block h-full">{{else}}<div class="group block h-full">{{/if}}
             <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
-              <div class="aspect-[16/9] overflow-hidden bg-[#8B31C7]/10">
+              <div class="aspect-[16/9] overflow-hidden bg-brand/10">
                 <img src="{{cover}}" alt="{{title}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="p-6 flex flex-col flex-1">
-                {{#if category}}<span class="text-[10px] uppercase tracking-[2px] font-bold mb-2 {{category_class}}">{{category}}</span>{{/if}}
-                <h3 class="text-lg font-black text-[#2E2A26] leading-tight mb-2 group-hover:text-[#8B31C7] transition-colors flex-1">{{title}}</h3>
-                {{#if excerpt}}<p class="text-[#8C857C] text-sm leading-relaxed line-clamp-2 mb-4">{{excerpt}}</p>{{/if}}
-                <div class="flex items-center justify-between pt-3 border-t border-[#8C857C]/10">
-                  <span class="text-xs text-[#8C857C]">{{date_short}}</span>
-                  <span class="text-xs font-semibold text-[#8B31C7] group-hover:translate-x-1 transition-transform inline-block">Read →</span>
+                {{#if category}}<span class="text-[calc(10px*var(--scale-body,1))] uppercase tracking-[2px] font-bold mb-2 {{category_class}}">{{category}}</span>{{/if}}
+                <h3 class="text-lg font-black text-ink leading-tight mb-2 group-hover:text-brand transition-colors flex-1">{{title}}</h3>
+                {{#if excerpt}}<p class="text-muted text-sm leading-relaxed line-clamp-2 mb-4">{{excerpt}}</p>{{/if}}
+                <div class="flex items-center justify-between pt-3 border-t border-muted/10">
+                  <span class="text-xs text-muted">{{date_short}}</span>
+                  <span class="text-xs font-semibold text-brand group-hover:translate-x-1 transition-transform inline-block">Read →</span>
                 </div>
               </div>
             </article>
@@ -472,24 +472,24 @@
   <section id="faq" class="py-4 md:py-6 px-4 md:px-6" itemscope itemtype="https://schema.org/FAQPage">
     <div class="max-w-4xl mx-auto">
       <div data-reveal="up" class="text-center mb-4">
-        <p class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-4">{{home.faq.eyebrow}}</p>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-[#2E2A26] mb-4">{{{home.faq.title_html}}}</h2>
-        <p class="text-[#8C857C] text-base max-w-md mx-auto">{{home.faq.subtitle}} <a href="#contact" class="text-[#8B31C7] hover:underline underline-offset-2">{{home.faq.subtitle_link}}</a></p>
+        <p class="uppercase tracking-[4px] text-brand text-sm font-medium mb-4">{{home.faq.eyebrow}}</p>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-ink mb-4">{{{home.faq.title_html}}}</h2>
+        <p class="text-muted text-base max-w-md mx-auto">{{home.faq.subtitle}} <a href="#contact" class="text-brand hover:underline underline-offset-2">{{home.faq.subtitle_link}}</a></p>
       </div>
       <div class="space-y-3">
         {{#each home.faq.items}}
         <div data-reveal="up" style="--dist:20px;--dur:.5s;--delay:{{delay}}s" class="faq-item glass rounded-2xl overflow-hidden" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <button type="button" aria-expanded="false" aria-controls="faq-a-{{@index}}" class="w-full flex items-center justify-between px-8 py-6 text-left hover:bg-[#8B31C7]/[0.03] transition-colors duration-200">
+          <button type="button" aria-expanded="false" aria-controls="faq-a-{{@index}}" class="w-full flex items-center justify-between px-8 py-6 text-left hover:bg-brand/[0.03] transition-colors duration-200">
             <span class="flex items-start gap-4 pr-8">
-              <span class="faq-num text-xs font-black mt-0.5 shrink-0 transition-colors duration-200 text-[#8C857C]/40">{{num}}</span>
-              <span class="font-semibold text-[#2E2A26] text-base" itemprop="name">{{question}}</span>
+              <span class="faq-num text-xs font-black mt-0.5 shrink-0 transition-colors duration-200 text-muted/40">{{num}}</span>
+              <span class="font-semibold text-ink text-base" itemprop="name">{{question}}</span>
             </span>
-            <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-[#8C857C]/30 flex items-center justify-center text-[#8C857C] transition-all duration-300">
+            <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-muted/30 flex items-center justify-center text-muted transition-all duration-300">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </span>
           </button>
           <div id="faq-a-{{@index}}" class="faq-panel" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <div><p class="px-8 pb-7 text-[#8C857C] leading-relaxed text-sm" itemprop="text">{{answer}}</p></div>
+            <div><p class="px-8 pb-7 text-muted leading-relaxed text-sm" itemprop="text">{{answer}}</p></div>
           </div>
         </div>
         {{/each}}
@@ -502,38 +502,38 @@
     <div class="max-w-7xl mx-auto">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
         <div data-reveal="left" style="--dur:.8s">
-          <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-[#8B31C7]/30 bg-[#8B31C7]/8">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#8B31C7] animate-pulse"></span>
-            <p class="uppercase tracking-[3px] text-[#8B31C7] text-[11px] font-bold">{{home.contact.eyebrow}}</p>
+          <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-brand/30 bg-brand/8">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+            <p class="uppercase tracking-[3px] text-brand text-[calc(11px*var(--scale-body,1))] font-bold">{{home.contact.eyebrow}}</p>
           </div>
-          <h2 class="text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-[#2E2A26] mb-6">{{{home.contact.title_html}}}</h2>
-          <p class="text-[#8C857C] text-lg leading-relaxed mb-10 max-w-sm">{{{home.contact.intro_html}}}</p>
+          <h2 class="text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-ink mb-6">{{{home.contact.title_html}}}</h2>
+          <p class="text-muted text-lg leading-relaxed mb-10 max-w-sm">{{{home.contact.intro_html}}}</p>
           <div class="space-y-6">
             <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-[#8B31C7]/10 border border-[#8B31C7]/20 flex items-center justify-center text-[#8B31C7] shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div>
-                <p class="font-semibold text-sm text-[#2E2A26]">{{home.contact.email_label}}</p>
-                <a href="mailto:{{site.email}}" class="text-[#8C857C] text-sm hover:text-[#8B31C7] transition-colors">{{site.email}}</a>
+                <p class="font-semibold text-sm text-ink">{{home.contact.email_label}}</p>
+                <a href="mailto:{{site.email}}" class="text-muted text-sm hover:text-brand transition-colors">{{site.email}}</a>
               </div>
             </div>
             <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-[#8B31C7]/10 border border-[#8B31C7]/20 flex items-center justify-center text-[#8B31C7] shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div>
-                <p class="font-semibold text-sm text-[#2E2A26]">{{home.contact.response_label}}</p>
-                <p class="text-[#8C857C] text-sm">{{home.contact.response_value}}</p>
+                <p class="font-semibold text-sm text-ink">{{home.contact.response_label}}</p>
+                <p class="text-muted text-sm">{{home.contact.response_value}}</p>
               </div>
             </div>
             <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-[#8B31C7]/10 border border-[#8B31C7]/20 flex items-center justify-center text-[#8B31C7] shrink-0">
+              <div class="w-10 h-10 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
               </div>
               <div>
-                <p class="font-semibold text-sm text-[#2E2A26]">{{home.contact.linkedin_label}}</p>
-                <a href="{{site.social.linkedin}}" target="_blank" rel="noopener noreferrer" class="text-[#8C857C] text-sm hover:text-[#8B31C7] transition-colors">{{home.contact.linkedin_text}}</a>
+                <p class="font-semibold text-sm text-ink">{{home.contact.linkedin_label}}</p>
+                <a href="{{site.social.linkedin}}" target="_blank" rel="noopener noreferrer" class="text-muted text-sm hover:text-brand transition-colors">{{home.contact.linkedin_text}}</a>
               </div>
             </div>
           </div>
@@ -544,31 +544,31 @@
             <div class="w-16 h-16 rounded-full bg-green-100 border border-green-300 flex items-center justify-center mx-auto mb-6">
               <svg class="w-7 h-7 text-green-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3 class="text-2xl font-black text-[#2E2A26] mb-3">{{home.contact.success_title}}</h3>
-            <p class="text-[#8C857C] text-base leading-relaxed mb-6">{{home.contact.success_text}}</p>
-            <button id="contact-reset" type="button" class="px-6 py-2 bg-[#8B31C7] hover:bg-[#7A28B0] text-white rounded-full text-sm font-medium transition-colors">{{home.contact.success_button}}</button>
+            <h3 class="text-2xl font-black text-ink mb-3">{{home.contact.success_title}}</h3>
+            <p class="text-muted text-base leading-relaxed mb-6">{{home.contact.success_text}}</p>
+            <button id="contact-reset" type="button" class="px-6 py-2 bg-brand hover:bg-brand-dark text-white rounded-full text-sm font-medium transition-colors">{{home.contact.success_button}}</button>
           </div>
 
           <form id="contact-form" class="glass rounded-3xl p-8 space-y-5" novalidate>
             <div id="contact-error" role="alert" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm"></div>
             <div>
-              <label for="cf-name" class="block text-xs font-semibold text-[#8C857C] uppercase tracking-wider mb-2">Full Name *</label>
-              <input id="cf-name" type="text" name="name" required autocomplete="name" placeholder="John Smith" class="w-full px-4 py-3 rounded-xl border border-[#8C857C]/25 bg-[#D6CFC4]/30 text-[#2E2A26] text-sm placeholder-[#8C857C] focus:outline-none focus:border-[#8B31C7] focus:ring-2 focus:ring-[#8B31C7]/10 transition-all">
+              <label for="cf-name" class="block text-xs font-semibold text-muted uppercase tracking-wider mb-2">Full Name *</label>
+              <input id="cf-name" type="text" name="name" required autocomplete="name" placeholder="John Smith" class="w-full px-4 py-3 rounded-xl border border-muted/25 bg-sand/30 text-ink text-sm placeholder-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 transition-all">
             </div>
             <div>
-              <label for="cf-email" class="block text-xs font-semibold text-[#8C857C] uppercase tracking-wider mb-2">Email Address *</label>
-              <input id="cf-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl border border-[#8C857C]/25 bg-[#D6CFC4]/30 text-[#2E2A26] text-sm placeholder-[#8C857C] focus:outline-none focus:border-[#8B31C7] focus:ring-2 focus:ring-[#8B31C7]/10 transition-all">
+              <label for="cf-email" class="block text-xs font-semibold text-muted uppercase tracking-wider mb-2">Email Address *</label>
+              <input id="cf-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl border border-muted/25 bg-sand/30 text-ink text-sm placeholder-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 transition-all">
             </div>
             <div>
-              <label for="cf-phone" class="block text-xs font-semibold text-[#8C857C] uppercase tracking-wider mb-2">Phone Number</label>
-              <input id="cf-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-[#8C857C]/25 bg-[#D6CFC4]/30 text-[#2E2A26] text-sm placeholder-[#8C857C] focus:outline-none focus:border-[#8B31C7] focus:ring-2 focus:ring-[#8B31C7]/10 transition-all">
+              <label for="cf-phone" class="block text-xs font-semibold text-muted uppercase tracking-wider mb-2">Phone Number</label>
+              <input id="cf-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-muted/25 bg-sand/30 text-ink text-sm placeholder-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 transition-all">
             </div>
             <div>
-              <label for="cf-message" class="block text-xs font-semibold text-[#8C857C] uppercase tracking-wider mb-2">Message *</label>
-              <textarea id="cf-message" name="message" required rows="4" placeholder="Describe your project, goals, and timeline..." class="w-full px-4 py-3 rounded-xl border border-[#8C857C]/25 bg-[#D6CFC4]/30 text-[#2E2A26] text-sm placeholder-[#8C857C] focus:outline-none focus:border-[#8B31C7] focus:ring-2 focus:ring-[#8B31C7]/10 transition-all resize-none"></textarea>
+              <label for="cf-message" class="block text-xs font-semibold text-muted uppercase tracking-wider mb-2">Message *</label>
+              <textarea id="cf-message" name="message" required rows="4" placeholder="Describe your project, goals, and timeline..." class="w-full px-4 py-3 rounded-xl border border-muted/25 bg-sand/30 text-ink text-sm placeholder-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10 transition-all resize-none"></textarea>
             </div>
-            <button id="contact-submit" type="submit" class="w-full py-4 bg-[#8B31C7] hover:bg-[#7A28B0] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(139,49,199,0.4)] active:scale-[0.97] disabled:opacity-70 disabled:cursor-not-allowed disabled:scale-100 text-white rounded-full font-medium text-base transition-all duration-200 shadow-lg shadow-[#8B31C7]/20 flex items-center justify-center gap-2">{{home.contact.form_button}}</button>
-            <p class="text-center text-xs text-[#8C857C]">{{home.contact.form_note}}</p>
+            <button id="contact-submit" type="submit" class="w-full py-4 bg-brand hover:bg-brand-dark hover:scale-[1.02] hover:shadow-[0_8px_30px_color-mix(in_srgb,var(--color-brand)_40%,transparent)] active:scale-[0.97] disabled:opacity-70 disabled:cursor-not-allowed disabled:scale-100 text-white rounded-full font-medium text-base transition-all duration-200 shadow-lg shadow-brand/20 flex items-center justify-center gap-2">{{home.contact.form_button}}</button>
+            <p class="text-center text-xs text-muted">{{home.contact.form_note}}</p>
           </form>
         </div>
       </div>
@@ -577,12 +577,12 @@
 
   <!-- ═══ CTA ═══ -->
   <section class="py-4 md:py-6 px-4 md:px-6">
-    <div data-reveal="up" style="--dist:40px;--dur:.8s" class="max-w-7xl mx-auto rounded-[32px] md:rounded-[40px] relative overflow-hidden bg-[#2E2A26] p-8 md:p-12 lg:p-20">
-      <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-[#8B31C7]/20 blur-3xl"></div>
-      <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-[#8B31C7]/10 blur-3xl"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(139,49,199,0.15),transparent)]"></div>
+    <div data-reveal="up" style="--dist:40px;--dur:.8s" class="max-w-7xl mx-auto rounded-[32px] md:rounded-[40px] relative overflow-hidden bg-dark p-8 md:p-12 lg:p-20">
+      <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-brand/20 blur-3xl"></div>
+      <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-brand/10 blur-3xl"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_srgb,var(--color-brand)_15%,transparent),transparent)]"></div>
       <div class="relative z-10 text-center">
-        <p data-reveal="up" style="--dist:10px;--delay:.1s" class="uppercase tracking-[4px] text-[#8B31C7] text-sm font-medium mb-6">{{home.cta.eyebrow}}</p>
+        <p data-reveal="up" style="--dist:10px;--delay:.1s" class="uppercase tracking-[4px] text-brand text-sm font-medium mb-6">{{home.cta.eyebrow}}</p>
         <h2 data-reveal="up" style="--dist:20px;--delay:.2s" class="text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 text-white">{{{home.cta.title_html}}}</h2>
         <p data-reveal="fade" style="--delay:.35s" class="text-white/50 text-lg max-w-xl mx-auto mb-10">{{home.cta.text}}</p>
         <div data-reveal="up" style="--dist:10px;--delay:.4s" class="flex items-center justify-center gap-6 mb-10">
@@ -595,7 +595,7 @@
         </div>
         <div data-reveal="up" style="--dist:10px;--delay:.5s" class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <div data-magnetic>
-            <a href="tel:{{site.phone}}" class="inline-block px-10 py-5 bg-[#8B31C7] hover:bg-[#7A28B0] text-white rounded-full text-base font-semibold shadow-lg shadow-[#8B31C7]/30 hover:shadow-[#8B31C7]/50 transition-all duration-200 hover:scale-105 active:scale-95">{{home.cta.primary_button}}</a>
+            <a href="tel:{{site.phone}}" class="inline-block px-10 py-5 bg-brand hover:bg-brand-dark text-white rounded-full text-base font-semibold shadow-lg shadow-brand/30 hover:shadow-brand/50 transition-all duration-200 hover:scale-105 active:scale-95">{{home.cta.primary_button}}</a>
           </div>
           <div data-magnetic>
             <a href="#portfolio" class="inline-block px-10 py-5 border border-white/20 rounded-full text-base text-white/70 hover:text-white hover:border-white/40 transition-all duration-200 hover:scale-105 active:scale-95">{{home.cta.secondary_button}}</a>
@@ -608,7 +608,7 @@
   {{> footer}}
 
   <!-- ═══ Floating buttons ═══ -->
-  <a id="floating-cta" href="#contact" aria-label="{{site.nav.floating_button_label}}" class="fab fixed bottom-8 right-4 md:right-8 z-50 flex items-center gap-3 bg-[#8B31C7] hover:bg-[#7A28B0] text-white rounded-full shadow-lg shadow-[#8B31C7]/30 overflow-hidden" style="margin-bottom: env(safe-area-inset-bottom)">
+  <a id="floating-cta" href="#contact" aria-label="{{site.nav.floating_button_label}}" class="fab fixed bottom-8 right-4 md:right-8 z-50 flex items-center gap-3 bg-brand hover:bg-brand-dark text-white rounded-full shadow-lg shadow-brand/30 overflow-hidden" style="margin-bottom: env(safe-area-inset-bottom)">
     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.07 3.36 2 2 0 0 1 3.04 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
     <span class="fab-label text-sm font-semibold">{{site.nav.floating_button_label}}</span>
   </a>

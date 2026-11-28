@@ -34,16 +34,16 @@ function esc(value) {
   ));
 }
 
-// "Our *Services*" → Our <span class="text-[#8B31C7]">Services</span>; new lines → <br>
+// "Our *Services*" → Our <span class="text-brand">Services</span>; new lines → <br>
 function highlight(text, cls) {
   return esc(text)
-    .replace(/\*(.+?)\*/g, '<span class="' + (cls || 'text-[#8B31C7]') + '">$1</span>')
+    .replace(/\*(.+?)\*/g, '<span class="' + (cls || 'text-brand') + '">$1</span>')
     .replace(/\r?\n/g, '<br>');
 }
 
 // Same as highlight but the starred part is semibold dark text (used inside grey paragraphs)
 function emphasis(text) {
-  return highlight(text, 'font-semibold text-[#2E2A26]');
+  return highlight(text, 'font-semibold text-ink');
 }
 
 // Content image paths are stored root-relative ("/assets/img/x.jpg") so the admin can preview
@@ -258,6 +258,80 @@ function renderString(src, scopes) {
   return renderNodes(parse(tokenize(src)), scopes);
 }
 
+/* ── Design: colours, fonts, sizes (content/theme.json) ──────────────────── */
+
+// Google Fonts offered in /admin. Weights listed are the ones each font actually has
+// (asking Google for a weight a font lacks makes the whole request fail).
+const FONTS = {
+  'Inter': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Poppins': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Montserrat': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'DM Sans': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Manrope': { weights: [400, 500, 600, 700, 800], fallback: 'sans-serif' },
+  'Plus Jakarta Sans': { weights: [400, 500, 600, 700, 800], fallback: 'sans-serif' },
+  'Outfit': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Space Grotesk': { weights: [400, 500, 600, 700], fallback: 'sans-serif' },
+  'Sora': { weights: [400, 500, 600, 700, 800], fallback: 'sans-serif' },
+  'Raleway': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Lato': { weights: [400, 700, 900], fallback: 'sans-serif' },
+  'Open Sans': { weights: [400, 500, 600, 700, 800], fallback: 'sans-serif' },
+  'Roboto': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Nunito': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Work Sans': { weights: [400, 500, 600, 700, 800, 900], fallback: 'sans-serif' },
+  'Playfair Display': { weights: [400, 500, 600, 700, 800, 900], fallback: 'serif' },
+  'Lora': { weights: [400, 500, 600, 700], fallback: 'serif' },
+  'Merriweather': { weights: [400, 700, 900], fallback: 'serif' },
+  'DM Serif Display': { weights: [400], fallback: 'serif' },
+  'Libre Baskerville': { weights: [400, 700], fallback: 'serif' },
+};
+
+const HEX = /^#(?:[0-9a-fA-F]{3}){1,2}$/;
+
+function buildTheme(theme) {
+  const t = theme || {};
+  const c = t.colors || {};
+  const fonts = t.fonts || {};
+  const sizes = t.sizes || {};
+
+  // Unknown or missing values fall back to the original design
+  const color = (value, fallback) => (HEX.test(String(value || '').trim()) ? String(value).trim() : fallback);
+  const font = (name) => (FONTS[name] ? name : 'Inter');
+  const scale = (value) => {
+    const n = parseFloat(value);
+    return isNaN(n) ? 1 : Math.min(1.5, Math.max(0.7, n / 100));
+  };
+
+  const bodyFont = font(fonts.body);
+  const headingFont = font(fonts.heading);
+  const stack = (name) => '"' + name + '", ui-' + (FONTS[name].fallback === 'serif' ? 'serif' : 'sans-serif') + ', system-ui, ' + FONTS[name].fallback;
+
+  const vars = {
+    '--color-brand': color(c.brand, '#8B31C7'),
+    '--color-brand-dark': color(c.brand_dark, '#7A28B0'),
+    '--color-brand-light': color(c.brand_light, '#A040E0'),
+    '--color-cream': color(c.background, '#F2EDE6'),
+    '--color-sand': color(c.soft, '#D6CFC4'),
+    '--color-ink': color(c.heading_text, '#2E2A26'),
+    '--color-ink-soft': color(c.body_text, '#4A4540'),
+    '--color-muted': color(c.muted_text, '#8C857C'),
+    '--color-dark': color(c.dark_sections, '#2E2A26'),
+    '--color-night': color(c.footer, '#1E1B18'),
+    '--font-sans': stack(bodyFont),
+    '--font-heading': stack(headingFont),
+    '--scale-body': String(scale(sizes.body_scale)),
+    '--scale-heading': String(scale(sizes.heading_scale)),
+  };
+
+  const families = Array.from(new Set([bodyFont, headingFont]))
+    .map((name) => 'family=' + name.replace(/ /g, '+') + ':wght@' + FONTS[name].weights.join(';'));
+
+  return {
+    css: ':root{' + Object.keys(vars).map((k) => k + ':' + vars[k]).join(';') + '}',
+    font_url: 'https://fonts.googleapis.com/css2?' + families.join('&') + '&display=swap',
+    background: vars['--color-cream'],
+  };
+}
+
 /* ── Content → page data ─────────────────────────────────────────────────── */
 
 const ICONS = {
@@ -298,7 +372,7 @@ function heroLines(lines) {
     String(line).split(/(\*[^*]+\*)/).forEach((part) => {
       const text = part.replace(/^\*|\*$/g, '').trim();
       if (!text) return;
-      segments.push({ text, delay: round(delay), char_class: part.startsWith('*') ? 'text-[#8B31C7]' : 'text-[#2E2A26]' });
+      segments.push({ text, delay: round(delay), char_class: part.startsWith('*') ? 'text-brand' : 'text-ink' });
       delay += 0.04 + text.length * 0.015;
     });
     return { segments };
@@ -397,7 +471,7 @@ function buildData() {
     .concat(SAMPLE_CARDS.filter((c) => !usedTitles.has(c.title.toLowerCase())).slice(0, Math.max(0, 3 - posts.length)))
     .map((c, i) => Object.assign({}, c, {
       delay: round(i * 0.1),
-      category_class: CATEGORY_COLORS[c.category] || 'text-[#8B31C7]',
+      category_class: CATEGORY_COLORS[c.category] || 'text-brand',
     }));
 
   const site = {
@@ -500,6 +574,7 @@ function buildData() {
       terms: Object.assign({}, legal.terms, { body_html: markdown(legal.terms.body) }),
     },
     json_ld: jsonLd(settings, home),
+    theme: buildTheme(fs.existsSync(path.join(ROOT, 'content/theme.json')) ? readJSON('content/theme.json') : {}),
     seo: settings.seo,
   };
 }
