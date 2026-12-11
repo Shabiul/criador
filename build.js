@@ -457,6 +457,9 @@ function buildData() {
     terms: readJSON('content/legal/terms-of-service.json'),
   };
   const s = settings;
+  // The main-site build (GitHub Action) sets SITE_URL and API_BASE so canonical links point at the
+  // main domain and the contact form calls the Vercel function. Locally and on Vercel both are unset.
+  if (process.env.SITE_URL) s.site_url = process.env.SITE_URL;
   const posts = loadPosts(s.site_url);
 
   // Home page blog cards: the 3 newest posts, topped up with the sample cards if there are fewer
@@ -477,6 +480,7 @@ function buildData() {
   const site = {
     name: s.site_name,
     url: s.site_url.replace(/\/$/, ''),
+    api_base: (process.env.API_BASE || '').replace(/\/$/, ''),
     logo: img(s.logo),
     share_image: absUrl(s.site_url, s.seo.share_image || s.logo),
     phone: s.contact.phone,

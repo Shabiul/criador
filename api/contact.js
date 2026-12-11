@@ -12,7 +12,19 @@ function escapeHtml(value) {
   });
 }
 
+// Origins allowed to call this from a browser (the main site hosted elsewhere)
+const ALLOWED = [settings.site_url, 'https://criador.co.uk', 'https://www.criador.co.uk']
+  .filter(Boolean).map((u) => u.replace(/\/$/, ''));
+
 module.exports = async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED.indexOf(origin) > -1) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });

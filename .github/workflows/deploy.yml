@@ -1,25 +1,19 @@
-name: Deploy to GitHub Pages
+name: Sync main site (criador.co.uk)
 
+# Every push to main (including each Publish from /admin) rebuilds the site and uploads the
+# finished files to the main website's hosting by FTP/SFTP. Vercel keeps serving the demo + /admin.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
+  group: main-site-sync
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  sync:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,19 +21,20 @@ jobs:
         with:
           node-version: 20
 
-      # Builds the HTML pages from src/ + content/ into dist/ (no npm install needed).
-      # Note: the contact form and the /admin login need the Vercel functions in api/,
-      # so they only work on the Vercel deployment.
-      - name: Build site
+      - name: Build for the main domain
+        env:
+          SITE_URL: ${{ vars.MAIN_SITE_URL }}          # e.g. https://criador.co.uk
+          API_BASE: ${{ vars.DEMO_SITE_URL }}          # e.g. https://criador-studio.vercel.app (runs the contact form)
         run: |
           node build.js
-          touch dist/.nojekyll
+          rm -rf dist/admin          # the editing panel lives only on the demo site
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload to the main host
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          path: dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}   # ftp | ftps
+          server-dir: ${{ vars.FTP_DIR || '/public_html/' }}
+          local-dir: ./dist/
